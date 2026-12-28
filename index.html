@@ -186,7 +186,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
   const tick = () => { frames++; if (!D.ready) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   D.note = note;
-  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Programas gráficos: " + window.__bidasoaGpu.shaders + ", espera máxima " + (window.__bidasoaGpu.wait / 1000).toFixed(1) + " s", "Memoria devuelta: " + Math.round(window.__bidasoaGpu.freed || 0) + " MB", "Versión de la página: 6", "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
+  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Programas gráficos: " + window.__bidasoaGpu.shaders + ", espera máxima " + (window.__bidasoaGpu.wait / 1000).toFixed(1) + " s", "Memoria devuelta: " + Math.round(window.__bidasoaGpu.freed || 0) + " MB", "Versión de la página: 7", "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
   D.show = (title) => {
     if (D.ready) return;
     const box = document.getElementById("diag"); open = true;
@@ -283,7 +283,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
 // Captures of the simulator itself behind the title. The next one is asked for only when the one on
 // screen has arrived, so they never compete much with the program. With data saving on, just one.
 (function () {
-  const names = [], box = document.getElementById("shots"), lean = navigator.connection && navigator.connection.saveData;
+  const names = ["acrobacia", "atardecer", "valle", "jaizkibel", "calle"], box = document.getElementById("shots"), lean = navigator.connection && navigator.connection.saveData;
   for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
   if (!names.length) return;
   let n = 0;
@@ -313,6 +313,47 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
   const resume = () => made.forEach((c) => { if (c.state === "suspended") c.resume().catch(() => {}); });
   ["pointerdown", "keydown", "touchstart", "gamepadconnected"].forEach((e) => window.addEventListener(e, resume, { capture: true }));
   window.__bidasoaAudio = made;
+  // Music: two pieces that play together, each as loud as the simulator says in __bidasoaMusic.
+  // Asked for only once the simulator is running. The gain is needed because phones ignore the
+  // volume of an audio element.
+  let ctx = null, parts = null, asked = false;
+  const start = () => {
+    if (asked || !window.__bidasoaDiag.ready || !(window.__bidasoaMusic || []).some((v) => v > 0)) return;
+    asked = true;
+    try {
+      ctx = new Wrapped({ latencyHint: "playback" });
+      parts = ["vuelo", "accion"].map((n) => {
+        const el = new Audio("musica/" + n + ".mp3"); el.loop = true; el.preload = "auto";
+        const g = ctx.createGain(); g.gain.value = 0; ctx.createMediaElementSource(el).connect(g).connect(ctx.destination);
+        return { el, g, on: false };
+      });
+      // each element has to be started by the finger itself once
+      parts.forEach((p) => p.el.play().then(() => { p.ok = true; if (!p.on) p.el.pause(); }).catch(() => { asked = false; }));
+      ctx.resume().catch(() => {});
+    } catch (e) { parts = null; }
+  };
+  ["pointerup", "keydown", "touchend"].forEach((e) => window.addEventListener(e, start, { capture: true, passive: true }));
+  setInterval(() => {
+    if (!parts) return;
+    const mix = document.hidden ? [0, 0] : window.__bidasoaMusic || [0, 0];
+    parts.forEach((p, i) => {
+      const v = mix[i] || 0;
+      p.g.gain.setTargetAtTime(v, ctx.currentTime, 0.25);
+      const on = v > 0.004;
+      if (on && !p.on && p.ok) { p.on = true; clearTimeout(p.t); p.el.play().catch(() => {}); }
+      if (!on && p.on) { p.on = false; p.t = setTimeout(() => p.el.pause(), 1500); }
+    });
+  }, 150);
+})();
+// Steady 30 images per second when the setting asks for it: one of every two is let pass on a 60 Hz
+// screen, three of every four on a 120 Hz one.
+(function () {
+  const raf = window.requestAnimationFrame.bind(window);
+  let last = -1e9;
+  window.requestAnimationFrame = (f) => {
+    const step = (t) => { if (window.__bidasoaHalf && t - last < 1000 / 30 - 5) return raf(step); last = t; f(t); };
+    return raf(step);
+  };
 })();
 </script>
 <script type="module">
@@ -361,7 +402,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
     progress(0.01);
     // Hosts with a per-file size limit serve the binary in parts listed in parts.json.
     let plan = null;
-    try { const pr = await fetch(new URL('./parts.json?v=6', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
+    try { const pr = await fetch(new URL('./parts.json?v=7', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
     let bytes;
     if (plan) {
       const frac = new Array(plan.parts).fill(0);
@@ -369,7 +410,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
       const one = async (i) => {
         for (let attempt = 0; ; attempt++) {
           try {
-            const r = await fetch(new URL('./bidasoa_bg.wasm?v=6&part=' + i, import.meta.url));
+            const r = await fetch(new URL('./bidasoa_bg.wasm?v=7&part=' + i, import.meta.url));
             if (!r.ok) throw new Error('HTTP ' + r.status);
             const b = await readAll(r, (got, total) => { frac[i] = total ? Math.min(1, got / total) : 0; report(); });
             frac[i] = 1; report();
@@ -384,7 +425,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
       if (plan.gzip) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
       bytes = new Uint8Array(await blob.arrayBuffer());
     } else {
-      const res = await fetch(new URL('./bidasoa_bg.wasm?v=6', import.meta.url));
+      const res = await fetch(new URL('./bidasoa_bg.wasm?v=7', import.meta.url));
       if (!res.ok) return fail('No se ha podido descargar el binario WebAssembly (' + res.status + ').');
       bytes = await readAll(res, (got, total) => { if (total) progress(DOWNLOAD * Math.min(1, got / total)); });
     }
@@ -399,7 +440,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
     const fileTimer = setInterval(() => { creep = Math.min(0.03, creep + 0.0004); progress(DOWNLOAD + 0.05 + creep + (0.97 - DOWNLOAD - 0.05 - 0.03) * Math.min(1, files / FIRST_FILES)); }, 250);
     progress(DOWNLOAD + 0.03);
     const D = window.__bidasoaDiag; D.engineAt = performance.now();
-    const mod = await import('./bidasoa.js?v=6');
+    const mod = await import('./bidasoa.js?v=7');
     window.__bidasoaReady = () => {
       clearInterval(stageTimer); clearInterval(fileTimer);
       D.done(); progress(1); msg.textContent = 'Listo para volar';

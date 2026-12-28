@@ -407,6 +407,10 @@ fn march_layer(st: March, cam: vec3<f32>, dir: vec3<f32>, li: i32, t0: f32, t1: 
     var fine = false;
     var clear_n = 0;
     var last_coarse = 0.0;
+    // Light found by the direct march, and where. It changes over hundreds of metres, much more
+    // slowly than the samples follow each other: a solid deck would otherwise pay for it every time.
+    var lit = vec2<f32>(0.0);
+    var lit_t = -1e9;
     for (var i = 0; i < steps; i++) {
         if (ts >= t1 || o.trans < 0.012) {
             break;
@@ -458,10 +462,12 @@ fn march_layer(st: March, cam: vec3<f32>, dir: vec3<f32>, li: i32, t0: f32, t1: 
                 // rim of the volume: a sudden change shows as a straight edge in an overcast.
                 let rim = abs((pos.xz - P.vol.xy) / P.vol.z - vec2<f32>(0.5));
                 let own = smoothstep(0.38, 0.485, max(rim.x, rim.y));
-                if (lp.x < 0.0) {
-                    lp = march_light(pos, ln, 2, noise, smp);
-                } else if (own > 0.0) {
-                    lp = mix(lp, march_light(pos, ln, 2, noise, smp), own);
+                if (lp.x < 0.0 || own > 0.0) {
+                    if (t - lit_t > max(260.0, t * 0.07)) {
+                        lit = march_light(pos, ln, 2, noise, smp);
+                        lit_t = t;
+                    }
+                    lp = select(mix(lp, lit, own), lit, lp.x < 0.0);
                 }
                 // The billow between this point and the sun, which the light paths do not resolve:
                 // it gives every lump its lit side and shades the clefts.
