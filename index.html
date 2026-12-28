@@ -55,6 +55,34 @@
 <canvas id="bidasoa" tabindex="0"></canvas>
 <div id="diag" hidden><b></b><pre></pre><button type="button" id="diag-copy">Copiar informe</button><button type="button" id="diag-reload">Volver a cargar</button></div>
 <script>
+// Safari's engine (every browser on the iPhone) refuses a texture or sampler kept in a `let`, which
+// Bevy 0.20 does in its standard materials (bevyengine/bevy#26378), and the simulator stopped there.
+// The name is replaced by the texture itself up to the end of its block: same program, same result.
+window.__bidasoaPlainTextures = (code) => {
+  const all = new Set();
+  for (const m of code.matchAll(/\bvar\s+(\w+)\s*:\s*(?:texture_|sampler)/g)) all.add(m[1]);
+  const lets = [...code.matchAll(/\blet\s+(\w+)\s*=\s*(\w+)\s*;/g)].filter((m) => all.has(m[2]));
+  // last first, so an inner name is gone before the outer one of the same name is replaced
+  for (const m of lets.reverse()) {
+    const from = m.index + m[0].length;
+    let end = from, depth = 0;
+    for (; end < code.length; end++) { const c = code[end]; if (c === "{") depth++; else if (c === "}" && --depth < 0) break; }
+    code = code.slice(0, m.index) + code.slice(from, end).replace(new RegExp("(?<![.\\w])" + m[1] + "\\b", "g"), m[2]) + code.slice(end);
+  }
+  return code;
+};
+if (window.GPUDevice) {
+  const make = GPUDevice.prototype.createShaderModule;
+  GPUDevice.prototype.createShaderModule = function (d) {
+    const code = window.__bidasoaPlainTextures(d.code), mod = make.call(this, { label: d.label, code });
+    if (mod.getCompilationInfo) mod.getCompilationInfo().then((i) => {
+      for (const x of i.messages) if (x.type === "error") window.__bidasoaDiag.note("programa gráfico", (d.label || "") + " " + x.lineNum + ":" + x.linePos + " " + x.message + " | " + (code.split("\n")[x.lineNum - 1] || "").trim());
+    }).catch(() => {});
+    return mod;
+  };
+}
+</script>
+<script>
 // Start-up report. If the engine fails or takes too long, the page says why instead of staying on
 // the loading screen. Nothing is sent anywhere: the report is only shown, and copied on request.
 (function () {
