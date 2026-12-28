@@ -34,6 +34,13 @@
   #bar i { display: block; height: 100%; width: 0; background: #40c9b2; transition: width .35s ease; }
   #boot .row { display: flex; justify-content: space-between; margin-top: 9px; font-size: 11px; letter-spacing: .08em; color: #7c8794; }
   #msg.err { color: #ff8f73; letter-spacing: 0; }
+  /* narrow screens: the title has to fit across */
+  @media (orientation: portrait) { #boot h1 { font-size: min(9.2vw, 64px); letter-spacing: .34em; text-indent: .34em; } #boot .sub { letter-spacing: .18em; text-indent: .18em; } #boot .sub2 { padding: 0 8vw; } }
+  #diag { position: fixed; left: 0; right: 0; bottom: 0; max-height: 62vh; z-index: 30; box-sizing: border-box; padding: 16px 18px calc(16px + env(safe-area-inset-bottom, 0px)); overflow: auto; background: rgba(9,13,18,.97); border-top: 1px solid rgba(255,143,115,.5); font-size: 13px; line-height: 1.4; touch-action: pan-y; }
+  #diag[hidden] { display: none; }
+  #diag b { color: #ff8f73; font-weight: 500; }
+  #diag pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #aeb8c4; -webkit-user-select: text; user-select: text; margin: 10px 0; }
+  #diag button { min-height: 44px; padding: 0 18px; margin-right: 8px; font: inherit; color: #d7dde4; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.22); border-radius: 6px; }
   #pct { font-variant-numeric: tabular-nums; color: #c4cdd8; }
   #legal { position: fixed; bottom: 0; left: 0; right: 0; height: 10.5vh; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10.5px; color: #6f7a87; z-index: 11; padding: 0 16px; transition: opacity 1s ease; }
   @media (prefers-reduced-motion: reduce) { #boot .frame::after, #boot .mark, #turn .phone { animation: none; } }
@@ -41,6 +48,68 @@
 </head>
 <body>
 <canvas id="bidasoa" tabindex="0"></canvas>
+<div id="diag" hidden><b></b><pre></pre><button type="button" id="diag-copy">Copiar informe</button><button type="button" id="diag-reload">Volver a cargar</button></div>
+<script>
+// Start-up report. If the engine fails or takes too long, the page says why instead of staying on
+// the loading screen. Nothing is sent anywhere: the report is only shown, and copied on request.
+(function () {
+  const t0 = performance.now(), D = window.__bidasoaDiag = { stage: "página", ready: false };
+  const errs = [], net = { asked: 0, done: 0, failed: 0, last: "" }, gpu = { info: "", limits: "", asked: 0 };
+  let frames = 0, open = false;
+  const secs = () => ((performance.now() - t0) / 1000).toFixed(1) + " s";
+  const clean = (a) => a.map((x) => x && x.message ? (x.name || "") + " " + x.message : String(x)).join(" ").replace(/%c/g, "").replace(/(color|background|font-style): ?[^;]*;?/g, "").replace(/\s+at (<unknown>|wasm:|GPU|http|__w).*$/s, "").replace(/\s+/g, " ").trim();
+  const note = (kind, text, fatal) => {
+    if (D.ready || /control flow/.test(text)) return;
+    if (errs.length < 8 && !errs.some((e) => e.text === text)) errs.push({ kind, text: text.slice(0, 700), at: secs() });
+    if (fatal) setTimeout(() => D.show("El simulador no ha podido arrancar en este dispositivo."), 600);
+  };
+  for (const k of ["error", "log"]) {
+    const was = console[k].bind(console);
+    console[k] = (...a) => { was(...a); try { const t = clean(a); if (/panicked/.test(t)) note("panic", t, true); else if (k === "error" || /^ERROR/.test(t)) note("error", t); } catch (e) {} };
+  }
+  addEventListener("error", (e) => note("página", clean([e.error || e.message]), true));
+  addEventListener("unhandledrejection", (e) => note("promesa", clean([e.reason]), true));
+  const f0 = window.fetch.bind(window);
+  window.fetch = async (...a) => {
+    const u = String(a[0] && a[0].url || a[0]).split("/").slice(-3).join("/");
+    net.asked++;
+    try { const r = await f0(...a); net.done++; if (D.onFile && r.ok) D.onFile(u); if (!r.ok && !/parts\.json|\.wesl/.test(u)) { net.failed++; net.last = r.status + " " + u; } return r; } catch (e) { net.failed++; net.last = e + " " + u; throw e; }
+  };
+  if (window.GPUAdapter) {
+    const ask = GPUAdapter.prototype.requestDevice;
+    GPUAdapter.prototype.requestDevice = async function (d) {
+      gpu.asked++;
+      try {
+        const l = this.limits, i = this.info || {};
+        gpu.info = [i.vendor, i.architecture, i.device, i.description].filter(Boolean).join(" ");
+        gpu.limits = ["maxTextureDimension2D", "maxTextureDimension3D", "maxTextureArrayLayers", "maxBindGroups", "maxSampledTexturesPerShaderStage", "maxSamplersPerShaderStage", "maxStorageTexturesPerShaderStage", "maxStorageBuffersPerShaderStage", "maxUniformBuffersPerShaderStage", "maxBufferSize", "maxColorAttachmentBytesPerSample", "maxInterStageShaderVariables"].map((k) => k.replace(/^max/, "").replace("PerShaderStage", "") + "=" + l[k]).join(" ");
+      } catch (e) {}
+      try {
+        const dev = await ask.call(this, d);
+        dev.addEventListener("uncapturederror", (e) => note("gpu", (e.error && e.error.constructor.name) + ": " + (e.error && e.error.message)));
+        dev.lost.then((x) => note("gpu perdida", x.reason + " " + x.message, true));
+        return dev;
+      } catch (e) { note("dispositivo", clean([e]), true); throw e; }
+    };
+  }
+  const tick = () => { frames++; if (!D.ready) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  D.note = note;
+  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
+  D.show = (title) => {
+    if (D.ready) return;
+    const box = document.getElementById("diag"); open = true;
+    if (title) box.querySelector("b").textContent = title;
+    if (/no ha podido/.test(title)) window.__bidasoaFailed = true;
+    box.querySelector("pre").textContent = D.text(); box.hidden = false;
+  };
+  D.done = () => { D.ready = true; document.getElementById("diag").hidden = true; window.__bidasoaTurn(); };
+  // Only the time spent starting the engine counts, not the download.
+  setInterval(() => { if (D.ready || !D.engineAt) return; if (open) document.querySelector("#diag pre").textContent = D.text(); else if (performance.now() - D.engineAt > 45000) D.show("Está tardando más de lo normal. Puede seguir cargando."); }, 3000);
+  document.getElementById("diag-copy").onclick = async (e) => { try { await navigator.clipboard.writeText(D.text()); e.target.textContent = "Copiado"; } catch (x) { e.target.textContent = "Haz una captura"; } };
+  document.getElementById("diag-reload").onclick = () => location.reload();
+})();
+</script>
 <div id="safe"></div>
 <div id="turn" hidden>
   <div class="phone"></div>
@@ -74,10 +143,11 @@
   const upright = matchMedia("(orientation: portrait)");
   const turn = () => {
     if (!upright.matches) accepted = false;
-    const show = window.__bidasoaTouch === "phone" && upright.matches && !accepted;
+    const show = window.__bidasoaTouch === "phone" && upright.matches && !accepted && window.__bidasoaDiag.ready; // after loading, not over it
     window.__bidasoaUpright = show;
     document.getElementById("turn").hidden = !show;
   };
+  window.__bidasoaTurn = turn;
   addEventListener("DOMContentLoaded", () => {
     turn();
     upright.addEventListener("change", turn);
@@ -122,9 +192,10 @@
 </script>
 <script type="module">
   const msg = document.getElementById('msg'), bar = document.querySelector('#bar i'), boot = document.getElementById('boot'), pct = document.getElementById('pct'), fact = document.getElementById('fact');
-  const fail = (t) => { msg.className = 'err'; msg.innerHTML = t; pct.textContent = ''; };
-  // Progress: the download fills 0 to 92% from the bytes actually received, the engine start and
-  // the first terrain take the rest.
+  const fail = (t) => { window.__bidasoaFailed = true; msg.className = 'err'; msg.innerHTML = t; pct.textContent = ''; };
+  // Progress: the download fills 0 to 55% from the bytes received. The rest follows the files the
+  // engine loads until the first terrain is ready. 100% is shown only when it can be played.
+  const DOWNLOAD = 0.55, FIRST_FILES = 200; // files seen before the first terrain is ready
   let shown = 0;
   const progress = (f) => { shown = Math.max(shown, Math.min(1, f)); bar.style.width = (100 * shown).toFixed(1) + '%'; pct.textContent = Math.round(100 * shown) + '%'; };
   // Facts about what is in the simulator (all of them describe this project as it is).
@@ -139,6 +210,7 @@
     'F8 activa el modo cine, con cámaras automáticas. F9 abre el modo foto.',
     'El modelo de vuelo tiene seis grados de libertad.',
   ];
+  if (window.__bidasoaTouch) for (let i = facts.length; i--;) if (/\bTab\b|F8/.test(facts[i])) facts.splice(i, 1);
   let fi = Math.floor(Math.random() * facts.length);
   const nextFact = () => { fact.style.opacity = 0; setTimeout(() => { fi = (fi + 1) % facts.length; fact.textContent = facts[fi]; fact.style.opacity = 1; }, 600); };
   fact.textContent = facts[fi];
@@ -146,7 +218,10 @@
   // Reads a response while reporting the bytes received.
   async function readAll(res, onBytes) {
     if (!res.body || !res.body.getReader) { const b = new Uint8Array(await res.arrayBuffer()); onBytes(b.length, b.length); return b; }
-    const total = +res.headers.get('x-wasm-size') || +res.headers.get('content-length') || 0;
+    // A compressed answer announces its compressed size, but the bytes counted here are unpacked: the
+    // program shrinks to about a quarter, so the total is estimated from that.
+    const enc = res.headers.get('content-encoding'), len = +res.headers.get('content-length') || 0;
+    const total = +res.headers.get('x-wasm-size') || (enc && enc !== 'identity' ? len * 3.9 : len);
     const reader = res.body.getReader(); const chunks = []; let got = 0;
     for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; onBytes(got, total); }
     const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
@@ -165,7 +240,7 @@
     let bytes;
     if (plan) {
       const frac = new Array(plan.parts).fill(0);
-      const report = () => progress(0.92 * frac.reduce((a, b) => a + b, 0) / plan.parts);
+      const report = () => progress(DOWNLOAD * frac.reduce((a, b) => a + b, 0) / plan.parts);
       const one = async (i) => {
         for (let attempt = 0; ; attempt++) {
           try {
@@ -186,19 +261,30 @@
     } else {
       const res = await fetch(new URL('./bidasoa_bg.wasm', import.meta.url));
       if (!res.ok) return fail('No se ha podido descargar el binario WebAssembly (' + res.status + ').');
-      bytes = await readAll(res, (got, total) => { if (total) progress(0.92 * got / total); });
+      bytes = await readAll(res, (got, total) => { if (total) progress(DOWNLOAD * Math.min(1, got / total)); });
     }
-    progress(0.94); msg.textContent = 'Iniciando el motor y cargando el terreno';
+    // What is loading, told from the files the engine asks for. Each line stays long enough to be read.
+    const STAGES = [[/materials\/|materials/, 'Preparando el asfalto, la hierba y las fachadas'], [/cloud/, 'Formando las nubes'], [/water\.wesl/, 'Llenando la bahía de Txingudi'], [/lamps\.wesl/, 'Encendiendo las farolas'], [/airport_leso/, 'Pintando la pista de Hondarribia'], [/terrain\//, 'Levantando el relieve de la costa'], [/img\//, 'Extendiendo las fotos aéreas'], [/\/bld\/|bld\/|b3\//, 'Construyendo las casas'], [/rd\//, 'Trazando calles y aceras'], [/veg\/|foliage/, 'Plantando los árboles']];
+    const told = new Set(), queue = ['Arrancando el motor gráfico', 'Poniendo a punto la física de vuelo'];
+    let files = 0, creep = 0;
+    window.__bidasoaDiag.onFile = (u) => { files++; for (const [re, t] of STAGES) if (re.test(u)) { if (!told.has(t)) { told.add(t); queue.push(t); } break; } };
+    const say = () => { if (window.__bidasoaFailed) return; if (queue.length) { msg.textContent = queue.shift(); window.__bidasoaDiag.stage = msg.textContent; } else if (told.size > 3) msg.textContent = 'Últimos retoques'; };
+    say();
+    const stageTimer = setInterval(say, 1100);
+    const fileTimer = setInterval(() => { creep = Math.min(0.03, creep + 0.0004); progress(DOWNLOAD + 0.05 + creep + (0.97 - DOWNLOAD - 0.05 - 0.03) * Math.min(1, files / FIRST_FILES)); }, 250);
+    progress(DOWNLOAD + 0.03);
+    const D = window.__bidasoaDiag; D.engineAt = performance.now();
     const mod = await import('./bidasoa.js');
     window.__bidasoaReady = () => {
-      progress(1); msg.textContent = 'Listo';
+      clearInterval(stageTimer); clearInterval(fileTimer);
+      D.done(); progress(1); msg.textContent = 'Listo para volar';
       clearInterval(factTimer);
       // the simulator starts on black and fades in by itself: fading this screen out reveals it
       setTimeout(() => { boot.style.opacity = 0; const lg = document.getElementById('legal'); if (lg) { lg.style.opacity = 0; setTimeout(() => lg.remove(), 1100); } setTimeout(() => boot.remove(), 1400); }, 250);
       document.getElementById('bidasoa').focus();
     };
     try { await mod.default({ module_or_path: bytes }); } catch (e) {
-      if (!String(e).includes('Using exceptions for control flow')) { console.error(e); return fail('Error al iniciar: ' + e); }
+      if (!String(e).includes('Using exceptions for control flow')) { console.error(e); D.note('arranque', String(e && e.stack || e), true); return fail('Error al iniciar: ' + e); }
     }
   }
   main().catch(e => fail('Error: ' + e));
