@@ -22,6 +22,16 @@
   #boot .frame { position: absolute; left: 0; right: 0; top: 10.5vh; bottom: 10.5vh; background: radial-gradient(ellipse 90% 80% at 50% 42%, #111921 0%, #0a0f14 45%, #05070a 100%); overflow: hidden; }
   #boot .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(64,201,178,.05) 50%, transparent 65%); transform: translateX(-60%); animation: sweep 7s ease-in-out infinite; }
   @keyframes sweep { 50% { transform: translateX(60%); } 100% { transform: translateX(60%); } }
+  /* captures of the game behind the title, each one drifting slowly */
+  #shots { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+  #shots.on { opacity: 1; }
+  #shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; will-change: transform, opacity; }
+  #shots img.on { opacity: 1; }
+  #shots::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,7,10,.30) 0%, rgba(4,7,10,.42) 45%, rgba(4,7,10,.86) 100%); }
+  @keyframes in { from { transform: scale(1.02); } to { transform: scale(1.16) translateX(-1.6%); } }
+  @keyframes out { from { transform: scale(1.16) translateX(1.6%); } to { transform: scale(1.02); } }
+  #shots img { animation: in 11s linear both; } #shots img.back { animation-name: out; }
+  #boot h1, #boot .sub, #boot .sub2, #fact, #boot .row { text-shadow: 0 1px 12px rgba(0,0,0,.65); }
   #boot .mark { position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%); text-align: center; animation: rise 1.6s ease both; }
   @keyframes rise { from { opacity: 0; letter-spacing: .1em; } to { opacity: 1; } }
   #boot h1 { font-weight: 200; letter-spacing: .62em; text-indent: .62em; font-size: clamp(30px, 6.2vh, 64px); margin: 0; color: #fff; }
@@ -48,7 +58,7 @@
   #diag button { min-height: 44px; padding: 0 18px; margin-right: 8px; font: inherit; color: #d7dde4; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.22); border-radius: 6px; }
   #pct { font-variant-numeric: tabular-nums; color: #c4cdd8; }
   #legal { position: fixed; bottom: 0; left: 0; right: 0; height: 10.5vh; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10.5px; color: #6f7a87; z-index: 11; padding: 0 16px; transition: opacity 1s ease; }
-  @media (prefers-reduced-motion: reduce) { #boot .frame::after, #boot .mark, #turn .phone { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #boot .frame::after, #boot .mark, #turn .phone, #shots img { animation: none; } }
 </style>
 </head>
 <body>
@@ -80,6 +90,54 @@ if (window.GPUDevice) {
     }).catch(() => {});
     return mod;
   };
+}
+// The same engine keeps the page waiting while the graphics process answers, gives up after 15 s and
+// hands back nothing. The program asked it hundreds of times while dozens of shaders were compiling.
+// So: new buffers are filled in the page's own memory and sent when closed, no image starts until the
+// shaders already asked for are ready, and the program sees the usual limits instead of the largest
+// ones, which switch on effects too heavy for a phone.
+window.__bidasoaGpu = { shaders: 0, wait: 0 };
+if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Android/.test(navigator.userAgent)))) {
+  const G = window.__bidasoaGpu; G.safari = true;
+  const usual = { maxTextureDimension1D: 8192, maxTextureDimension2D: 8192, maxBindGroups: 4, maxSampledTexturesPerShaderStage: 16, maxSamplersPerShaderStage: 16, maxStorageTexturesPerShaderStage: 4, maxStorageBuffersPerShaderStage: 10, maxUniformBuffersPerShaderStage: 12, maxColorAttachmentBytesPerSample: 64, maxInterStageShaderVariables: 28 };
+  const P = GPUSupportedLimits.prototype;
+  for (const k in usual) { const g = Object.getOwnPropertyDescriptor(P, k); if (g && g.get) Object.defineProperty(P, k, { configurable: true, enumerable: true, get() { return Math.min(usual[k], g.get.call(this)); } }); }
+  const buffer = GPUDevice.prototype.createBuffer, MAP = GPUBufferUsage.MAP_READ | GPUBufferUsage.MAP_WRITE;
+  GPUDevice.prototype.createBuffer = function (d) {
+    if (!d.mappedAtCreation || d.usage & MAP) return buffer.call(this, d);
+    const b = buffer.call(this, { label: d.label || "", size: d.size, usage: d.usage | GPUBufferUsage.COPY_DST }), q = this.queue;
+    let parts = [];
+    b.getMappedRange = (from = 0, n = d.size - from) => { const m = new ArrayBuffer(n); parts.push([from, m]); return m; };
+    b.unmap = () => { for (const [from, m] of parts) if (m.byteLength) q.writeBuffer(b, from, m); parts = []; delete b.getMappedRange; delete b.unmap; };
+    return b;
+  };
+  // A mesh store that grows is replaced by a larger one, and the old one stayed in memory until the
+  // page's own cleaning noticed: hundreds of megabytes. It is given back once its copy has been made.
+  const plain = GPUDevice.prototype.createBuffer, stores = new Map();
+  GPUDevice.prototype.createBuffer = function (d) {
+    const b = plain.call(this, d);
+    if (/^general mesh slab/.test(d.label || "")) {
+      const old = stores.get(d.label), q = this.queue; stores.set(d.label, b);
+      if (old) setTimeout(() => q.onSubmittedWorkDone().then(() => { G.freed = (G.freed || 0) + old.size / 1048576; old.destroy(); }).catch(() => {}), 1500);
+    }
+    return b;
+  };
+  let busy = null, device = null;
+  for (const n of ["createRenderPipeline", "createComputePipeline"]) { const make = GPUDevice.prototype[n]; GPUDevice.prototype[n] = function (d) { G.shaders++; device = this; return make.call(this, d); }; }
+  const raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window), held = new Map(); let ids = -1;
+  window.requestAnimationFrame = (f) => {
+    const id = ids--;
+    const run = () => { if (!held.has(id)) return; held.set(id, raf((t) => { held.delete(id); f(t); })); };
+    held.set(id, 0);
+    if (device) {
+      const from = performance.now(); let end; const cap = new Promise((ok) => { end = setTimeout(ok, 60000); });
+      busy = Promise.race([device.queue.onSubmittedWorkDone().catch(() => {}), cap]).then(() => { clearTimeout(end); G.wait = Math.max(G.wait, performance.now() - from); busy = null; });
+      device = null;
+    }
+    if (busy) busy.then(run); else run();
+    return id;
+  };
+  window.cancelAnimationFrame = (id) => { const real = held.get(id); if (real) caf(real); held.delete(id); };
 }
 </script>
 <script>
@@ -128,7 +186,7 @@ if (window.GPUDevice) {
   const tick = () => { frames++; if (!D.ready) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   D.note = note;
-  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
+  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Programas gráficos: " + window.__bidasoaGpu.shaders + ", espera máxima " + (window.__bidasoaGpu.wait / 1000).toFixed(1) + " s", "Memoria devuelta: " + Math.round(window.__bidasoaGpu.freed || 0) + " MB", "Versión de la página: 6", "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
   D.show = (title) => {
     if (D.ready) return;
     const box = document.getElementById("diag"); open = true;
@@ -206,6 +264,7 @@ if (window.GPUDevice) {
 </script>
 <div id="boot">
   <div class="frame">
+    <div id="shots" aria-hidden="true"></div>
     <div class="mark">
       <h1>BIDASOA</h1>
       <div class="rule"></div>
@@ -220,6 +279,27 @@ if (window.GPUDevice) {
   </div>
 </div>
 <div id="legal">Simulación recreativa. No sustituye la formación aeronáutica aprobada ni la información real de navegación.</div>
+<script>
+// Captures of the simulator itself behind the title. The next one is asked for only when the one on
+// screen has arrived, so they never compete much with the program. With data saving on, just one.
+(function () {
+  const names = [], box = document.getElementById("shots"), lean = navigator.connection && navigator.connection.saveData;
+  for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
+  if (!names.length) return;
+  let n = 0;
+  const next = () => {
+    if (!box.isConnected) return;
+    const img = new Image(); img.decoding = "async"; img.fetchPriority = n ? "low" : "auto"; img.src = "carga/" + names[n % names.length] + ".jpg";
+    if (n % 2) img.className = "back";
+    img.decode().then(() => {
+      box.appendChild(img); void img.offsetWidth; box.classList.add("on"); img.classList.add("on");
+      while (box.children.length > 2) box.firstChild.remove();
+      n++; if (!lean) setTimeout(next, 5500);
+    }).catch(() => { if (++n < names.length * 2) setTimeout(next, 1500); });
+  };
+  next();
+})();
+</script>
 <script>
 // Browsers keep audio suspended until a user gesture: resume every AudioContext the
 // engine creates on the first click, key press or touch.
@@ -281,7 +361,7 @@ if (window.GPUDevice) {
     progress(0.01);
     // Hosts with a per-file size limit serve the binary in parts listed in parts.json.
     let plan = null;
-    try { const pr = await fetch(new URL('./parts.json', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
+    try { const pr = await fetch(new URL('./parts.json?v=6', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
     let bytes;
     if (plan) {
       const frac = new Array(plan.parts).fill(0);
@@ -289,7 +369,7 @@ if (window.GPUDevice) {
       const one = async (i) => {
         for (let attempt = 0; ; attempt++) {
           try {
-            const r = await fetch(new URL('./bidasoa_bg.wasm?part=' + i, import.meta.url));
+            const r = await fetch(new URL('./bidasoa_bg.wasm?v=6&part=' + i, import.meta.url));
             if (!r.ok) throw new Error('HTTP ' + r.status);
             const b = await readAll(r, (got, total) => { frac[i] = total ? Math.min(1, got / total) : 0; report(); });
             frac[i] = 1; report();
@@ -304,7 +384,7 @@ if (window.GPUDevice) {
       if (plan.gzip) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
       bytes = new Uint8Array(await blob.arrayBuffer());
     } else {
-      const res = await fetch(new URL('./bidasoa_bg.wasm', import.meta.url));
+      const res = await fetch(new URL('./bidasoa_bg.wasm?v=6', import.meta.url));
       if (!res.ok) return fail('No se ha podido descargar el binario WebAssembly (' + res.status + ').');
       bytes = await readAll(res, (got, total) => { if (total) progress(DOWNLOAD * Math.min(1, got / total)); });
     }
@@ -319,7 +399,7 @@ if (window.GPUDevice) {
     const fileTimer = setInterval(() => { creep = Math.min(0.03, creep + 0.0004); progress(DOWNLOAD + 0.05 + creep + (0.97 - DOWNLOAD - 0.05 - 0.03) * Math.min(1, files / FIRST_FILES)); }, 250);
     progress(DOWNLOAD + 0.03);
     const D = window.__bidasoaDiag; D.engineAt = performance.now();
-    const mod = await import('./bidasoa.js');
+    const mod = await import('./bidasoa.js?v=6');
     window.__bidasoaReady = () => {
       clearInterval(stageTimer); clearInterval(fileTimer);
       D.done(); progress(1); msg.textContent = 'Listo para volar';
