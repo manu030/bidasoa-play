@@ -1,0 +1,4246 @@
+{
+ "icao": "LESO",
+ "iata": "EAS",
+ "name": "Donostiako aireportua",
+ "alt_names": "Aeropuerto de Hondarribia;Aeropuerto de Fuenterrabía",
+ "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)",
+ "osm_tags": {
+  "aerodrome": "international",
+  "aeroway": "aerodrome",
+  "alt_name:es": "Aeropuerto de Hondarribia;Aeropuerto de Fuenterrabía",
+  "alt_name:eu": "Donostia-Hondarriba aireportua",
+  "ele": "5",
+  "iata": "EAS",
+  "icao": "LESO",
+  "website": "https://www.aena.es/es/san-sebastian.html"
+ },
+ "published_elevation_m": {
+  "value": 5.0,
+  "source": "OSM tag ele (not verified against AIP; aip.enaire.es blocked)"
+ },
+ "boundary": {
+  "polygon": [
+   [
+    -676.68,
+    104.26
+   ],
+   [
+    -683.68,
+    105.52
+   ],
+   [
+    -685.59,
+    103.91
+   ],
+   [
+    -696.21,
+    69.38
+   ],
+   [
+    -654.91,
+    49.35
+   ],
+   [
+    -654.81,
+    48.09
+   ],
+   [
+    -612.46,
+    28.15
+   ],
+   [
+    -590.33,
+    22.02
+   ],
+   [
+    -577.77,
+    20.34
+   ],
+   [
+    -557.88,
+    19.7
+   ],
+   [
+    -546.41,
+    20.81
+   ],
+   [
+    -546.13,
+    22.62
+   ],
+   [
+    -536.9,
+    22.73
+   ],
+   [
+    -509.33,
+    24.67
+   ],
+   [
+    -501.55,
+    26.29
+   ],
+   [
+    -421.8,
+    51.11
+   ],
+   [
+    -418.92,
+    52.67
+   ],
+   [
+    -419.08,
+    67.89
+   ],
+   [
+    -409.89,
+    80.08
+   ],
+   [
+    -360.75,
+    87.46
+   ],
+   [
+    -350.58,
+    90.27
+   ],
+   [
+    -335.47,
+    96.33
+   ],
+   [
+    -320.78,
+    105.0
+   ],
+   [
+    -309.04,
+    112.7
+   ],
+   [
+    -295.56,
+    125.69
+   ],
+   [
+    -281.09,
+    143.89
+   ],
+   [
+    -265.98,
+    167.08
+   ],
+   [
+    -259.45,
+    179.54
+   ],
+   [
+    -253.8,
+    197.85
+   ],
+   [
+    -249.34,
+    222.23
+   ],
+   [
+    -238.69,
+    266.1
+   ],
+   [
+    -238.14,
+    320.7
+   ],
+   [
+    -239.01,
+    328.18
+   ],
+   [
+    -242.38,
+    335.01
+   ],
+   [
+    -247.38,
+    345.51
+   ],
+   [
+    -248.9,
+    353.32
+   ],
+   [
+    -246.09,
+    363.54
+   ],
+   [
+    550.85,
+    1355.13
+   ],
+   [
+    553.62,
+    1353.59
+   ],
+   [
+    557.44,
+    1361.69
+   ],
+   [
+    558.49,
+    1370.54
+   ],
+   [
+    558.08,
+    1379.96
+   ],
+   [
+    554.34,
+    1391.02
+   ],
+   [
+    550.87,
+    1397.16
+   ],
+   [
+    542.84,
+    1405.72
+   ],
+   [
+    530.99,
+    1412.55
+   ],
+   [
+    520.61,
+    1417.21
+   ],
+   [
+    452.06,
+    1432.68
+   ],
+   [
+    440.71,
+    1431.94
+   ],
+   [
+    428.72,
+    1428.01
+   ],
+   [
+    414.04,
+    1420.16
+   ],
+   [
+    409.26,
+    1416.37
+   ],
+   [
+    20.77,
+    928.14
+   ],
+   [
+    13.09,
+    921.43
+   ],
+   [
+    5.34,
+    916.62
+   ],
+   [
+    -6.15,
+    911.99
+   ],
+   [
+    -14.16,
+    911.14
+   ],
+   [
+    -21.39,
+    911.86
+   ],
+   [
+    -38.33,
+    916.89
+   ],
+   [
+    -38.85,
+    919.86
+   ],
+   [
+    -44.51,
+    920.47
+   ],
+   [
+    -86.33,
+    924.36
+   ],
+   [
+    -105.11,
+    926.23
+   ],
+   [
+    -126.12,
+    862.23
+   ],
+   [
+    -140.96,
+    829.4
+   ],
+   [
+    -162.3,
+    802.47
+   ],
+   [
+    -295.12,
+    814.54
+   ],
+   [
+    -303.18,
+    812.32
+   ],
+   [
+    -410.53,
+    674.94
+   ],
+   [
+    -415.83,
+    653.1
+   ],
+   [
+    -383.82,
+    644.09
+   ],
+   [
+    -381.43,
+    642.41
+   ],
+   [
+    -380.33,
+    640.11
+   ],
+   [
+    -382.35,
+    640.96
+   ],
+   [
+    -418.46,
+    535.5
+   ],
+   [
+    -382.5,
+    523.21
+   ],
+   [
+    -354.33,
+    513.21
+   ],
+   [
+    -331.93,
+    504.4
+   ],
+   [
+    -653.01,
+    154.76
+   ],
+   [
+    -652.19,
+    148.53
+   ],
+   [
+    -660.45,
+    144.78
+   ],
+   [
+    -664.21,
+    135.1
+   ],
+   [
+    -674.26,
+    123.72
+   ],
+   [
+    -680.52,
+    120.3
+   ],
+   [
+    -678.67,
+    118.1
+   ],
+   [
+    -681.49,
+    114.73
+   ],
+   [
+    -679.76,
+    113.3
+   ],
+   [
+    -679.09,
+    114.1
+   ],
+   [
+    -676.87,
+    112.08
+   ],
+   [
+    -673.57,
+    109.08
+   ],
+   [
+    -674.67,
+    107.28
+   ],
+   [
+    -675.8,
+    105.59
+   ]
+  ],
+  "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+ },
+ "runways": [
+  {
+   "ref": "04/22",
+   "surface": "asphalt",
+   "width": 45.0,
+   "length": 1745.8,
+   "length_note": "geometric length of mapped pavement (main way + displaced-threshold ways) in the game CRS; OSM tag length=1590/1591 (official declared lengths per OSM note; verify against AIP when aip.enaire.es is reachable)",
+   "bearing_grid_deg": 38.79,
+   "bearing_note": "grid bearing of the 04 direction in the game CRS (grid convergence at LESO < 0.01 deg, so ~true bearing)",
+   "thr_a": {
+    "e": -597.46,
+    "n": 43.31,
+    "lat": 43.3503896,
+    "lon": -1.7973691,
+    "elev": 1.6,
+    "name": "04",
+    "kind": "pavement end"
+   },
+   "thr_b": {
+    "e": 496.18,
+    "n": 1404.05,
+    "lat": 43.3626376,
+    "lon": -1.7838789,
+    "elev": 2.4,
+    "name": "22",
+    "kind": "pavement end"
+   },
+   "displaced_thr_a": {
+    "e": -500.18,
+    "n": 164.32,
+    "lat": 43.3514789,
+    "lon": -1.7961694,
+    "elev": 2.1,
+    "name": "04",
+    "kind": "displaced landing threshold (end of OSM displaced_threshold way)"
+   },
+   "displaced_thr_b": {
+    "e": 396.75,
+    "n": 1280.34,
+    "lat": 43.3615241,
+    "lon": -1.7851055,
+    "elev": 3.0,
+    "name": "22",
+    "kind": "displaced landing threshold (end of OSM displaced_threshold way)"
+   },
+   "points": [
+    [
+     -597.46,
+     43.31
+    ],
+    [
+     496.18,
+     1404.05
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  }
+ ],
+ "taxiways": [
+  {
+   "ref": "C",
+   "surface": "asphalt",
+   "width": null,
+   "length": 32.3,
+   "points": [
+    [
+     -20.45,
+     792.03
+    ],
+    [
+     -15.39,
+     789.3
+    ],
+    [
+     -11.2,
+     788.4
+    ],
+    [
+     -6.7,
+     788.55
+    ],
+    [
+     -2.21,
+     789.6
+    ],
+    [
+     1.69,
+     791.53
+    ],
+    [
+     5.28,
+     793.96
+    ],
+    [
+     8.42,
+     797.11
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "ref": "C",
+   "surface": "asphalt",
+   "width": null,
+   "length": 75.3,
+   "points": [
+    [
+     -19.51,
+     762.35
+    ],
+    [
+     -16.0,
+     767.49
+    ],
+    [
+     -14.46,
+     772.55
+    ],
+    [
+     -13.87,
+     776.69
+    ],
+    [
+     -14.1,
+     780.81
+    ],
+    [
+     -15.61,
+     784.53
+    ],
+    [
+     -17.29,
+     788.02
+    ],
+    [
+     -20.45,
+     792.03
+    ],
+    [
+     -48.49,
+     814.63
+    ],
+    [
+     -53.54,
+     818.62
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "ref": "B",
+   "surface": "asphalt",
+   "width": null,
+   "length": 30.4,
+   "points": [
+    [
+     -102.74,
+     688.05
+    ],
+    [
+     -98.25,
+     686.1
+    ],
+    [
+     -94.36,
+     685.25
+    ],
+    [
+     -90.8,
+     685.25
+    ],
+    [
+     -86.9,
+     685.6
+    ],
+    [
+     -82.83,
+     687.28
+    ],
+    [
+     -79.26,
+     689.65
+    ],
+    [
+     -75.15,
+     693.13
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "ref": "B",
+   "surface": "asphalt",
+   "width": null,
+   "length": 75.6,
+   "points": [
+    [
+     -102.7,
+     658.85
+    ],
+    [
+     -100.13,
+     663.2
+    ],
+    [
+     -98.42,
+     666.84
+    ],
+    [
+     -97.16,
+     670.78
+    ],
+    [
+     -97.01,
+     675.18
+    ],
+    [
+     -97.7,
+     679.72
+    ],
+    [
+     -99.4,
+     683.79
+    ],
+    [
+     -102.74,
+     688.05
+    ],
+    [
+     -130.54,
+     710.74
+    ],
+    [
+     -136.54,
+     715.48
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "ref": "A",
+   "surface": "asphalt",
+   "width": null,
+   "length": 29.9,
+   "points": [
+    [
+     -194.13,
+     573.64
+    ],
+    [
+     -190.08,
+     572.12
+    ],
+    [
+     -185.84,
+     571.2
+    ],
+    [
+     -181.47,
+     571.07
+    ],
+    [
+     -176.72,
+     571.99
+    ],
+    [
+     -171.95,
+     574.62
+    ],
+    [
+     -166.95,
+     578.9
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "ref": "A",
+   "surface": "asphalt",
+   "width": null,
+   "length": 72.6,
+   "points": [
+    [
+     -192.24,
+     547.45
+    ],
+    [
+     -190.3,
+     550.93
+    ],
+    [
+     -188.93,
+     555.08
+    ],
+    [
+     -188.29,
+     559.8
+    ],
+    [
+     -188.93,
+     563.79
+    ],
+    [
+     -190.0,
+     567.09
+    ],
+    [
+     -191.75,
+     570.49
+    ],
+    [
+     -194.13,
+     573.64
+    ],
+    [
+     -221.55,
+     597.9
+    ],
+    [
+     -227.4,
+     602.65
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "ref": null,
+   "surface": "asphalt",
+   "width": null,
+   "length": 129.5,
+   "points": [
+    [
+     -533.92,
+     122.35
+    ],
+    [
+     -538.9,
+     117.48
+    ],
+    [
+     -548.57,
+     110.66
+    ],
+    [
+     -557.71,
+     106.21
+    ],
+    [
+     -579.78,
+     101.77
+    ],
+    [
+     -594.89,
+     99.28
+    ],
+    [
+     -602.61,
+     94.73
+    ],
+    [
+     -607.61,
+     87.8
+    ],
+    [
+     -610.01,
+     79.45
+    ],
+    [
+     -609.92,
+     74.22
+    ],
+    [
+     -608.92,
+     70.68
+    ],
+    [
+     -605.34,
+     63.96
+    ],
+    [
+     -600.44,
+     59.2
+    ],
+    [
+     -594.68,
+     55.83
+    ],
+    [
+     -589.99,
+     54.9
+    ],
+    [
+     -588.25,
+     54.75
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "ref": null,
+   "surface": "asphalt",
+   "width": null,
+   "length": 124.4,
+   "points": [
+    [
+     487.92,
+     1393.77
+    ],
+    [
+     491.34,
+     1393.43
+    ],
+    [
+     496.67,
+     1391.49
+    ],
+    [
+     501.02,
+     1388.13
+    ],
+    [
+     505.26,
+     1383.47
+    ],
+    [
+     507.87,
+     1377.94
+    ],
+    [
+     508.41,
+     1370.03
+    ],
+    [
+     506.67,
+     1363.0
+    ],
+    [
+     502.54,
+     1356.28
+    ],
+    [
+     496.45,
+     1351.19
+    ],
+    [
+     489.39,
+     1348.7
+    ],
+    [
+     461.78,
+     1343.82
+    ],
+    [
+     455.91,
+     1341.77
+    ],
+    [
+     446.45,
+     1336.78
+    ],
+    [
+     435.32,
+     1328.32
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  }
+ ],
+ "aprons": [
+  {
+   "ref": "APN AVIACIÓN COMERCIAL",
+   "surface": "concrete",
+   "area_m2": 30145,
+   "polygon": [
+    [
+     -273.43,
+     546.07
+    ],
+    [
+     -247.88,
+     577.48
+    ],
+    [
+     -227.4,
+     602.65
+    ],
+    [
+     -208.48,
+     626.15
+    ],
+    [
+     -156.0,
+     691.31
+    ],
+    [
+     -136.54,
+     715.48
+    ],
+    [
+     -116.41,
+     740.49
+    ],
+    [
+     -73.84,
+     793.39
+    ],
+    [
+     -53.54,
+     818.62
+    ],
+    [
+     -32.86,
+     844.39
+    ],
+    [
+     -15.68,
+     865.79
+    ],
+    [
+     -47.08,
+     890.57
+    ],
+    [
+     -87.32,
+     895.33
+    ],
+    [
+     -88.78,
+     879.89
+    ],
+    [
+     -194.95,
+     742.86
+    ],
+    [
+     -199.1,
+     740.37
+    ],
+    [
+     -322.8,
+     586.96
+    ],
+    [
+     -323.21,
+     580.44
+    ],
+    [
+     -360.41,
+     532.68
+    ],
+    [
+     -314.24,
+     498.84
+    ],
+    [
+     -308.3,
+     503.95
+    ],
+    [
+     -295.79,
+     517.25
+    ],
+    [
+     -293.14,
+     520.06
+    ],
+    [
+     -291.13,
+     522.2
+    ],
+    [
+     -288.02,
+     525.51
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  }
+ ],
+ "helipads": [],
+ "buildings": [
+  {
+   "e": -250.96,
+   "n": 711.14,
+   "lat": 43.3564009,
+   "lon": -1.7930957,
+   "elev": 4.8,
+   "name": "Donostia-Hondarribia aireportua",
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 4079,
+   "polygon": [
+    [
+     -204.2,
+     761.54
+    ],
+    [
+     -218.98,
+     773.7
+    ],
+    [
+     -305.3,
+     669.14
+    ],
+    [
+     -302.43,
+     666.5
+    ],
+    [
+     -298.95,
+     670.84
+    ],
+    [
+     -291.86,
+     665.19
+    ],
+    [
+     -295.42,
+     660.76
+    ],
+    [
+     -286.94,
+     654.61
+    ],
+    [
+     -298.65,
+     640.46
+    ],
+    [
+     -293.82,
+     636.22
+    ],
+    [
+     -242.69,
+     699.68
+    ],
+    [
+     -235.95,
+     703.46
+    ],
+    [
+     -234.29,
+     710.48
+    ],
+    [
+     -227.69,
+     713.49
+    ],
+    [
+     -226.16,
+     720.7
+    ],
+    [
+     -220.08,
+     723.4
+    ],
+    [
+     -218.02,
+     730.98
+    ],
+    [
+     -211.71,
+     733.58
+    ],
+    [
+     -209.2,
+     742.52
+    ],
+    [
+     -204.96,
+     743.98
+    ],
+    [
+     -203.23,
+     750.86
+    ],
+    [
+     -197.09,
+     754.86
+    ],
+    [
+     -194.75,
+     761.75
+    ],
+    [
+     -199.09,
+     764.67
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -332.01,
+   "n": 695.17,
+   "lat": 43.3562571,
+   "lon": -1.7940955,
+   "elev": 0.8,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 1298,
+   "polygon": [
+    [
+     -308.58,
+     735.44
+    ],
+    [
+     -366.44,
+     663.7
+    ],
+    [
+     -355.45,
+     654.89
+    ],
+    [
+     -297.58,
+     726.64
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -66.64,
+   "n": 909.48,
+   "lat": 43.3581862,
+   "lon": -1.790822,
+   "elev": 3.4,
+   "name": "Servicios Del Aeropuerto",
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 1091,
+   "polygon": [
+    [
+     -44.51,
+     920.47
+    ],
+    [
+     -86.33,
+     924.36
+    ],
+    [
+     -88.76,
+     898.5
+    ],
+    [
+     -46.94,
+     894.61
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -280.56,
+   "n": 759.22,
+   "lat": 43.3568336,
+   "lon": -1.7934609,
+   "elev": 1.4,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 863,
+   "polygon": [
+    [
+     -255.74,
+     778.95
+    ],
+    [
+     -266.66,
+     787.66
+    ],
+    [
+     -305.38,
+     739.49
+    ],
+    [
+     -294.47,
+     730.78
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -264.76,
+   "n": 733.34,
+   "lat": 43.3566007,
+   "lon": -1.7932659,
+   "elev": 4.4,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 704,
+   "polygon": [
+    [
+     -244.31,
+     750.25
+    ],
+    [
+     -252.61,
+     757.17
+    ],
+    [
+     -258.69,
+     753.57
+    ],
+    [
+     -260.84,
+     746.96
+    ],
+    [
+     -266.84,
+     743.53
+    ],
+    [
+     -268.98,
+     736.84
+    ],
+    [
+     -275.04,
+     733.32
+    ],
+    [
+     -277.25,
+     726.63
+    ],
+    [
+     -283.23,
+     723.12
+    ],
+    [
+     -285.37,
+     716.27
+    ],
+    [
+     -276.7,
+     709.74
+    ],
+    [
+     -270.61,
+     713.1
+    ],
+    [
+     -268.68,
+     719.63
+    ],
+    [
+     -262.58,
+     723.22
+    ],
+    [
+     -260.52,
+     729.92
+    ],
+    [
+     -254.39,
+     733.51
+    ],
+    [
+     -252.33,
+     740.12
+    ],
+    [
+     -246.28,
+     743.55
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -324.16,
+   "n": 681.62,
+   "lat": 43.3561351,
+   "lon": -1.7939986,
+   "elev": 1.1,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 662,
+   "polygon": [
+    [
+     -302.1,
+     715.73
+    ],
+    [
+     -352.61,
+     652.62
+    ],
+    [
+     -346.2,
+     647.52
+    ],
+    [
+     -295.7,
+     710.64
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -327.13,
+   "n": 624.88,
+   "lat": 43.3556244,
+   "lon": -1.7940353,
+   "elev": 1.2,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 486,
+   "polygon": [
+    [
+     -311.31,
+     631.74
+    ],
+    [
+     -323.66,
+     641.73
+    ],
+    [
+     -342.96,
+     618.01
+    ],
+    [
+     -330.61,
+     608.02
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -358.97,
+   "n": 707.36,
+   "lat": 43.3563668,
+   "lon": -1.7944279,
+   "elev": 1.3,
+   "name": "Galp",
+   "subtype": "commercial",
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 481,
+   "polygon": [
+    [
+     -343.23,
+     714.86
+    ],
+    [
+     -355.38,
+     724.37
+    ],
+    [
+     -374.7,
+     699.86
+    ],
+    [
+     -362.55,
+     690.36
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -357.47,
+   "n": 571.68,
+   "lat": 43.3551455,
+   "lon": -1.7944094,
+   "elev": 2.4,
+   "name": "AENA suhiltzaileak",
+   "subtype": "civic",
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 480,
+   "polygon": [
+    [
+     -343.18,
+     575.83
+    ],
+    [
+     -357.78,
+     587.66
+    ],
+    [
+     -370.81,
+     571.84
+    ],
+    [
+     -366.22,
+     567.95
+    ],
+    [
+     -369.23,
+     563.8
+    ],
+    [
+     -358.26,
+     555.07
+    ],
+    [
+     -345.81,
+     571.73
+    ],
+    [
+     -344.81,
+     571.11
+    ],
+    [
+     -343.39,
+     572.88
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -380.22,
+   "n": 599.72,
+   "lat": 43.355398,
+   "lon": -1.7946901,
+   "elev": 2.1,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 473,
+   "polygon": [
+    [
+     -373.53,
+     599.29
+    ],
+    [
+     -366.82,
+     616.8
+    ],
+    [
+     -378.13,
+     621.06
+    ],
+    [
+     -393.29,
+     580.44
+    ],
+    [
+     -383.87,
+     577.02
+    ],
+    [
+     -375.16,
+     599.87
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -339.75,
+   "n": 612.78,
+   "lat": 43.3555155,
+   "lon": -1.7941909,
+   "elev": 1.2,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 434,
+   "polygon": [
+    [
+     -319.18,
+     606.0
+    ],
+    [
+     -323.39,
+     609.2
+    ],
+    [
+     -335.71,
+     593.89
+    ],
+    [
+     -350.9,
+     606.0
+    ],
+    [
+     -344.11,
+     623.43
+    ],
+    [
+     -327.67,
+     644.59
+    ],
+    [
+     -330.96,
+     647.41
+    ],
+    [
+     -347.66,
+     626.67
+    ],
+    [
+     -355.94,
+     607.12
+    ],
+    [
+     -352.24,
+     605.59
+    ],
+    [
+     -354.69,
+     602.56
+    ],
+    [
+     -338.12,
+     589.16
+    ],
+    [
+     -335.58,
+     592.65
+    ],
+    [
+     -332.26,
+     590.04
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -392.21,
+   "n": 550.01,
+   "lat": 43.3549505,
+   "lon": -1.794838,
+   "elev": 2.5,
+   "name": "Control de fauna",
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 403,
+   "polygon": [
+    [
+     -381.8,
+     540.14
+    ],
+    [
+     -376.79,
+     553.12
+    ],
+    [
+     -381.42,
+     554.89
+    ],
+    [
+     -381.01,
+     555.94
+    ],
+    [
+     -399.88,
+     563.18
+    ],
+    [
+     -405.93,
+     547.52
+    ],
+    [
+     -404.59,
+     547.01
+    ],
+    [
+     -406.31,
+     542.58
+    ],
+    [
+     -396.59,
+     538.84
+    ],
+    [
+     -394.88,
+     543.24
+    ],
+    [
+     -389.14,
+     541.04
+    ],
+    [
+     -388.5,
+     542.71
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -335.87,
+   "n": 711.29,
+   "lat": 43.3564022,
+   "lon": -1.794143,
+   "elev": 0.9,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 382,
+   "polygon": [
+    [
+     -311.36,
+     737.88
+    ],
+    [
+     -315.52,
+     741.15
+    ],
+    [
+     -360.37,
+     684.71
+    ],
+    [
+     -356.21,
+     681.43
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -307.06,
+   "n": 772.07,
+   "lat": 43.3569493,
+   "lon": -1.7937877,
+   "elev": 1.3,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 371,
+   "polygon": [
+    [
+     -299.89,
+     789.34
+    ],
+    [
+     -322.31,
+     761.18
+    ],
+    [
+     -314.23,
+     754.8
+    ],
+    [
+     -291.81,
+     782.95
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -290.77,
+   "n": 767.51,
+   "lat": 43.3569083,
+   "lon": -1.7935868,
+   "elev": 0.7,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 324,
+   "polygon": [
+    [
+     -269.36,
+     790.11
+    ],
+    [
+     -273.45,
+     793.36
+    ],
+    [
+     -312.18,
+     744.91
+    ],
+    [
+     -308.1,
+     741.66
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -213.52,
+   "n": 787.75,
+   "lat": 43.3570904,
+   "lon": -1.7926339,
+   "elev": 2.3,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 271,
+   "polygon": [
+    [
+     -224.4,
+     788.56
+    ],
+    [
+     -229.59,
+     788.91
+    ],
+    [
+     -229.94,
+     783.69
+    ],
+    [
+     -204.65,
+     782.0
+    ],
+    [
+     -204.33,
+     786.68
+    ],
+    [
+     -196.7,
+     786.17
+    ],
+    [
+     -196.34,
+     791.52
+    ],
+    [
+     -224.08,
+     793.38
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -660.38,
+   "n": 126.39,
+   "lat": 43.3511373,
+   "lon": -1.7981453,
+   "elev": 2.7,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 219,
+   "polygon": [
+    [
+     -658.34,
+     137.18
+    ],
+    [
+     -671.04,
+     123.56
+    ],
+    [
+     -662.42,
+     115.59
+    ],
+    [
+     -649.72,
+     129.22
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -202.32,
+   "n": 800.65,
+   "lat": 43.3572066,
+   "lon": -1.7924957,
+   "elev": 3.0,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 212,
+   "polygon": [
+    [
+     -182.15,
+     801.68
+    ],
+    [
+     -222.53,
+     804.88
+    ],
+    [
+     -222.85,
+     799.72
+    ],
+    [
+     -182.02,
+     796.39
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -280.66,
+   "n": 735.73,
+   "lat": 43.3566222,
+   "lon": -1.7934621,
+   "elev": 2.7,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 197,
+   "polygon": [
+    [
+     -270.0,
+     742.32
+    ],
+    [
+     -276.53,
+     747.54
+    ],
+    [
+     -291.33,
+     729.14
+    ],
+    [
+     -284.79,
+     723.92
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -367.34,
+   "n": 521.23,
+   "lat": 43.3546915,
+   "lon": -1.7945311,
+   "elev": 2.5,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 192,
+   "polygon": [
+    [
+     -352.17,
+     519.24
+    ],
+    [
+     -380.34,
+     529.26
+    ],
+    [
+     -382.5,
+     523.21
+    ],
+    [
+     -354.33,
+     513.21
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -224.0,
+   "n": 810.99,
+   "lat": 43.3572996,
+   "lon": -1.7927632,
+   "elev": 1.7,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": 2.6,
+   "height_from_source": true,
+   "area_m2": 187,
+   "polygon": [
+    [
+     -226.7,
+     813.34
+    ],
+    [
+     -240.4,
+     814.26
+    ],
+    [
+     -240.75,
+     809.1
+    ],
+    [
+     -209.44,
+     806.99
+    ],
+    [
+     -208.99,
+     813.52
+    ],
+    [
+     -226.61,
+     814.7
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -260.27,
+   "n": 759.78,
+   "lat": 43.3568387,
+   "lon": -1.7932105,
+   "elev": 2.6,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 167,
+   "polygon": [
+    [
+     -266.86,
+     750.87
+    ],
+    [
+     -249.34,
+     761.87
+    ],
+    [
+     -253.73,
+     768.67
+    ],
+    [
+     -271.16,
+     757.7
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -185.73,
+   "n": 781.81,
+   "lat": 43.357037,
+   "lon": -1.792291,
+   "elev": 2.6,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 157,
+   "polygon": [
+    [
+     -172.01,
+     792.26
+    ],
+    [
+     -174.16,
+     793.94
+    ],
+    [
+     -176.82,
+     790.53
+    ],
+    [
+     -178.5,
+     791.83
+    ],
+    [
+     -180.97,
+     788.67
+    ],
+    [
+     -183.24,
+     790.42
+    ],
+    [
+     -197.5,
+     772.15
+    ],
+    [
+     -193.32,
+     768.91
+    ],
+    [
+     -179.93,
+     786.09
+    ],
+    [
+     -177.99,
+     784.59
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -368.72,
+   "n": 627.16,
+   "lat": 43.355645,
+   "lon": -1.7945482,
+   "elev": 1.5,
+   "name": "Mantenimiento",
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 119,
+   "polygon": [
+    [
+     -371.87,
+     634.19
+    ],
+    [
+     -375.56,
+     623.58
+    ],
+    [
+     -365.57,
+     620.13
+    ],
+    [
+     -361.88,
+     630.74
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -371.91,
+   "n": 666.52,
+   "lat": 43.3559992,
+   "lon": -1.7945875,
+   "elev": 1.3,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 115,
+   "polygon": [
+    [
+     -366.67,
+     676.97
+    ],
+    [
+     -381.05,
+     659.21
+    ],
+    [
+     -377.13,
+     656.06
+    ],
+    [
+     -362.77,
+     673.83
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -117.92,
+   "n": 872.93,
+   "lat": 43.3578571,
+   "lon": -1.7914546,
+   "elev": 2.5,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": 2.8,
+   "height_from_source": true,
+   "area_m2": 108,
+   "polygon": [
+    [
+     -111.99,
+     882.09
+    ],
+    [
+     -116.81,
+     883.77
+    ],
+    [
+     -123.84,
+     863.77
+    ],
+    [
+     -119.03,
+     862.09
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -407.41,
+   "n": 528.24,
+   "lat": 43.3547546,
+   "lon": -1.7950253,
+   "elev": 2.4,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 83,
+   "polygon": [
+    [
+     -398.26,
+     527.59
+    ],
+    [
+     -415.03,
+     533.32
+    ],
+    [
+     -416.56,
+     528.89
+    ],
+    [
+     -399.78,
+     523.16
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -251.1,
+   "n": 776.8,
+   "lat": 43.3569919,
+   "lon": -1.7930975,
+   "elev": 1.9,
+   "name": null,
+   "subtype": "outbuilding",
+   "class": "roof",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 76,
+   "polygon": [
+    [
+     -244.35,
+     781.06
+    ],
+    [
+     -248.25,
+     784.23
+    ],
+    [
+     -257.85,
+     772.54
+    ],
+    [
+     -253.95,
+     769.36
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -367.85,
+   "n": 556.16,
+   "lat": 43.3550059,
+   "lon": -1.7945374,
+   "elev": 2.5,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 74,
+   "polygon": [
+    [
+     -360.45,
+     553.63
+    ],
+    [
+     -372.18,
+     562.65
+    ],
+    [
+     -375.25,
+     558.7
+    ],
+    [
+     -363.52,
+     549.68
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -99.14,
+   "n": 907.93,
+   "lat": 43.3581722,
+   "lon": -1.791223,
+   "elev": 3.5,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": 3.4,
+   "height_from_source": true,
+   "area_m2": 68,
+   "polygon": [
+    [
+     -101.62,
+     912.97
+    ],
+    [
+     -104.25,
+     903.81
+    ],
+    [
+     -99.44,
+     902.44
+    ],
+    [
+     -98.32,
+     906.31
+    ],
+    [
+     -94.85,
+     905.32
+    ],
+    [
+     -93.32,
+     910.61
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -99.85,
+   "n": 890.7,
+   "lat": 43.3580171,
+   "lon": -1.7912318,
+   "elev": 3.0,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": 8.4,
+   "height_from_source": true,
+   "area_m2": 64,
+   "polygon": [
+    [
+     -94.21,
+     891.4
+    ],
+    [
+     -100.57,
+     896.32
+    ],
+    [
+     -105.5,
+     890.0
+    ],
+    [
+     -99.14,
+     885.08
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  },
+  {
+   "e": -231.22,
+   "n": 795.57,
+   "lat": 43.3571608,
+   "lon": -1.7928522,
+   "elev": 1.8,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 61,
+   "polygon": [
+    [
+     -230.21,
+     788.29
+    ],
+    [
+     -226.38,
+     793.03
+    ],
+    [
+     -229.53,
+     795.69
+    ],
+    [
+     -228.95,
+     801.05
+    ],
+    [
+     -234.95,
+     801.69
+    ],
+    [
+     -235.48,
+     796.59
+    ],
+    [
+     -230.27,
+     796.03
+    ],
+    [
+     -234.06,
+     791.53
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -326.33,
+   "n": 648.87,
+   "lat": 43.3558404,
+   "lon": -1.7940253,
+   "elev": 1.3,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 56,
+   "polygon": [
+    [
+     -325.51,
+     643.64
+    ],
+    [
+     -321.03,
+     649.15
+    ],
+    [
+     -327.14,
+     654.1
+    ],
+    [
+     -331.62,
+     648.59
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -334.62,
+   "n": 740.25,
+   "lat": 43.3566629,
+   "lon": -1.7941276,
+   "elev": 1.9,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 54,
+   "polygon": [
+    [
+     -329.98,
+     736.84
+    ],
+    [
+     -329.15,
+     742.08
+    ],
+    [
+     -339.25,
+     743.66
+    ],
+    [
+     -340.08,
+     738.43
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -91.43,
+   "n": 920.01,
+   "lat": 43.3582809,
+   "lon": -1.7911278,
+   "elev": 4.0,
+   "name": null,
+   "subtype": "industrial",
+   "class": "industrial",
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 45,
+   "polygon": [
+    [
+     -89.25,
+     915.45
+    ],
+    [
+     -88.47,
+     924.14
+    ],
+    [
+     -93.65,
+     924.61
+    ],
+    [
+     -94.33,
+     915.76
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -366.82,
+   "n": 649.83,
+   "lat": 43.355849,
+   "lon": -1.7945248,
+   "elev": 1.3,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 41,
+   "polygon": [
+    [
+     -363.57,
+     646.32
+    ],
+    [
+     -362.26,
+     651.26
+    ],
+    [
+     -370.07,
+     653.34
+    ],
+    [
+     -371.38,
+     648.4
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -106.55,
+   "n": 886.2,
+   "lat": 43.3579766,
+   "lon": -1.7913144,
+   "elev": 2.8,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 20,
+   "polygon": [
+    [
+     -105.34,
+     883.09
+    ],
+    [
+     -103.07,
+     885.48
+    ],
+    [
+     -108.04,
+     889.42
+    ],
+    [
+     -109.86,
+     886.66
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / Instituto Geográfico Nacional (España)"
+  },
+  {
+   "e": -679.21,
+   "n": 115.7,
+   "lat": 43.3510411,
+   "lon": -1.7983776,
+   "elev": 2.7,
+   "name": null,
+   "subtype": null,
+   "class": null,
+   "height": null,
+   "height_from_source": false,
+   "area_m2": 10,
+   "polygon": [
+    [
+     -676.94,
+     116.67
+    ],
+    [
+     -678.67,
+     118.1
+    ],
+    [
+     -681.49,
+     114.73
+    ],
+    [
+     -679.76,
+     113.3
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / buildings/building (OpenStreetMap-derived, ODbL) / OpenStreetMap"
+  }
+ ],
+ "masts": [],
+ "barriers": [
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -86.33,
+     924.36
+    ],
+    [
+     -105.11,
+     926.23
+    ],
+    [
+     -126.12,
+     862.23
+    ],
+    [
+     -140.96,
+     829.4
+    ],
+    [
+     -162.3,
+     802.47
+    ],
+    [
+     -194.75,
+     761.75
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -44.51,
+     920.47
+    ],
+    [
+     -38.85,
+     919.86
+    ],
+    [
+     -38.33,
+     916.89
+    ],
+    [
+     -21.39,
+     911.86
+    ],
+    [
+     -14.16,
+     911.14
+    ],
+    [
+     -6.15,
+     911.99
+    ],
+    [
+     5.34,
+     916.62
+    ],
+    [
+     13.09,
+     921.43
+    ],
+    [
+     20.77,
+     928.14
+    ],
+    [
+     409.26,
+     1416.37
+    ],
+    [
+     414.04,
+     1420.16
+    ],
+    [
+     428.72,
+     1428.01
+    ],
+    [
+     440.71,
+     1431.94
+    ],
+    [
+     452.06,
+     1432.68
+    ],
+    [
+     520.61,
+     1417.21
+    ],
+    [
+     530.99,
+     1412.55
+    ],
+    [
+     542.84,
+     1405.72
+    ],
+    [
+     550.87,
+     1397.16
+    ],
+    [
+     554.34,
+     1391.02
+    ],
+    [
+     558.08,
+     1379.96
+    ],
+    [
+     558.49,
+     1370.54
+    ],
+    [
+     557.44,
+     1361.69
+    ],
+    [
+     553.62,
+     1353.59
+    ],
+    [
+     550.85,
+     1355.13
+    ],
+    [
+     -246.09,
+     363.54
+    ],
+    [
+     -248.9,
+     353.32
+    ],
+    [
+     -247.38,
+     345.51
+    ],
+    [
+     -242.38,
+     335.01
+    ],
+    [
+     -239.01,
+     328.18
+    ],
+    [
+     -238.14,
+     320.7
+    ],
+    [
+     -238.69,
+     266.1
+    ],
+    [
+     -249.34,
+     222.23
+    ],
+    [
+     -253.8,
+     197.85
+    ],
+    [
+     -259.45,
+     179.54
+    ],
+    [
+     -265.98,
+     167.08
+    ],
+    [
+     -281.09,
+     143.89
+    ],
+    [
+     -295.56,
+     125.69
+    ],
+    [
+     -309.04,
+     112.7
+    ],
+    [
+     -320.78,
+     105.0
+    ],
+    [
+     -335.47,
+     96.33
+    ],
+    [
+     -350.58,
+     90.27
+    ],
+    [
+     -360.75,
+     87.46
+    ],
+    [
+     -409.89,
+     80.08
+    ],
+    [
+     -419.08,
+     67.89
+    ],
+    [
+     -418.92,
+     52.67
+    ],
+    [
+     -421.8,
+     51.11
+    ],
+    [
+     -501.55,
+     26.29
+    ],
+    [
+     -509.33,
+     24.67
+    ],
+    [
+     -536.9,
+     22.73
+    ],
+    [
+     -546.13,
+     22.62
+    ],
+    [
+     -546.41,
+     20.81
+    ],
+    [
+     -557.88,
+     19.7
+    ],
+    [
+     -577.77,
+     20.34
+    ],
+    [
+     -590.33,
+     22.02
+    ],
+    [
+     -612.46,
+     28.15
+    ],
+    [
+     -654.81,
+     48.09
+    ],
+    [
+     -654.91,
+     49.35
+    ],
+    [
+     -696.21,
+     69.38
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -383.82,
+     644.09
+    ],
+    [
+     -415.83,
+     653.1
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -382.35,
+     640.96
+    ],
+    [
+     -380.33,
+     640.11
+    ],
+    [
+     -362.21,
+     632.51
+    ],
+    [
+     -356.57,
+     630.14
+    ],
+    [
+     -348.16,
+     626.77
+    ],
+    [
+     -356.75,
+     606.84
+    ],
+    [
+     -356.53,
+     603.91
+    ],
+    [
+     -355.22,
+     601.96
+    ],
+    [
+     -334.7,
+     585.68
+    ],
+    [
+     -293.82,
+     636.22
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -382.5,
+     523.21
+    ],
+    [
+     -418.46,
+     535.5
+    ],
+    [
+     -382.35,
+     640.96
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -381.18,
+     526.9
+    ],
+    [
+     -395.25,
+     532.19
+    ],
+    [
+     -414.75,
+     539.53
+    ],
+    [
+     -380.52,
+     636.53
+    ],
+    [
+     -380.33,
+     640.11
+    ],
+    [
+     -381.43,
+     642.41
+    ],
+    [
+     -383.82,
+     644.09
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -354.33,
+     513.21
+    ],
+    [
+     -331.93,
+     504.4
+    ],
+    [
+     -653.01,
+     154.76
+    ],
+    [
+     -652.19,
+     148.53
+    ],
+    [
+     -660.45,
+     144.78
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -673.57,
+     109.08
+    ],
+    [
+     -652.02,
+     104.05
+    ],
+    [
+     -625.76,
+     136.35
+    ],
+    [
+     -648.4,
+     154.15
+    ],
+    [
+     -498.1,
+     317.45
+    ],
+    [
+     -329.63,
+     500.02
+    ],
+    [
+     -331.93,
+     504.4
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -696.21,
+     69.38
+    ],
+    [
+     -685.59,
+     103.91
+    ],
+    [
+     -683.68,
+     105.52
+    ],
+    [
+     -676.68,
+     104.26
+    ],
+    [
+     -675.8,
+     105.59
+    ],
+    [
+     -674.67,
+     107.28
+    ],
+    [
+     -673.57,
+     109.08
+    ],
+    [
+     -676.87,
+     112.08
+    ],
+    [
+     -679.09,
+     114.1
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "fence",
+   "points": [
+    [
+     -678.67,
+     118.1
+    ],
+    [
+     -680.52,
+     120.3
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "kind": "hedge",
+   "points": [
+    [
+     -660.45,
+     144.78
+    ],
+    [
+     -664.21,
+     135.1
+    ],
+    [
+     -674.26,
+     123.72
+    ],
+    [
+     -680.52,
+     120.3
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / base/infrastructure (OpenStreetMap-derived, ODbL)"
+  }
+ ],
+ "service_roads": [
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -679.31,
+     109.56
+    ],
+    [
+     -674.67,
+     107.28
+    ],
+    [
+     -652.95,
+     101.45
+    ],
+    [
+     -629.9,
+     94.09
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -360.03,
+     529.91
+    ],
+    [
+     -325.17,
+     573.07
+    ],
+    [
+     -365.22,
+     604.89
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -293.14,
+     520.06
+    ],
+    [
+     -246.24,
+     480.27
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -325.17,
+     573.07
+    ],
+    [
+     -320.62,
+     578.7
+    ],
+    [
+     -319.38,
+     586.67
+    ],
+    [
+     -196.97,
+     738.84
+    ],
+    [
+     -190.49,
+     744.03
+    ],
+    [
+     -78.37,
+     886.23
+    ],
+    [
+     -74.9,
+     888.65
+    ],
+    [
+     -70.56,
+     889.68
+    ],
+    [
+     -60.44,
+     889.13
+    ],
+    [
+     -56.63,
+     888.29
+    ],
+    [
+     -53.04,
+     886.45
+    ],
+    [
+     -23.42,
+     863.37
+    ],
+    [
+     -20.76,
+     863.58
+    ],
+    [
+     -17.19,
+     867.12
+    ],
+    [
+     9.85,
+     899.72
+    ],
+    [
+     402.27,
+     1393.75
+    ],
+    [
+     413.34,
+     1406.38
+    ],
+    [
+     424.26,
+     1415.96
+    ],
+    [
+     435.35,
+     1420.93
+    ],
+    [
+     445.51,
+     1423.92
+    ],
+    [
+     457.52,
+     1425.27
+    ],
+    [
+     468.99,
+     1424.79
+    ],
+    [
+     510.58,
+     1412.93
+    ],
+    [
+     529.28,
+     1406.0
+    ],
+    [
+     537.76,
+     1398.84
+    ],
+    [
+     543.13,
+     1391.66
+    ],
+    [
+     545.74,
+     1384.94
+    ],
+    [
+     547.54,
+     1376.97
+    ],
+    [
+     547.55,
+     1369.38
+    ],
+    [
+     545.8,
+     1361.37
+    ],
+    [
+     543.63,
+     1355.74
+    ],
+    [
+     539.07,
+     1348.37
+    ],
+    [
+     -250.36,
+     367.48
+    ],
+    [
+     -254.77,
+     357.79
+    ],
+    [
+     -254.56,
+     352.13
+    ],
+    [
+     -253.04,
+     344.77
+    ],
+    [
+     -248.53,
+     334.96
+    ],
+    [
+     -245.21,
+     324.62
+    ],
+    [
+     -242.82,
+     312.69
+    ],
+    [
+     -241.95,
+     299.92
+    ],
+    [
+     -243.25,
+     266.54
+    ],
+    [
+     -248.47,
+     236.21
+    ],
+    [
+     -257.82,
+     194.61
+    ],
+    [
+     -261.31,
+     184.42
+    ],
+    [
+     -269.79,
+     166.22
+    ],
+    [
+     -281.97,
+     147.8
+    ],
+    [
+     -291.32,
+     135.24
+    ],
+    [
+     -301.76,
+     123.97
+    ],
+    [
+     -313.5,
+     114.0
+    ],
+    [
+     -328.51,
+     104.46
+    ],
+    [
+     -346.78,
+     95.8
+    ],
+    [
+     -358.73,
+     92.12
+    ],
+    [
+     -374.83,
+     89.09
+    ],
+    [
+     -401.79,
+     85.61
+    ],
+    [
+     -409.4,
+     83.45
+    ],
+    [
+     -418.76,
+     79.34
+    ],
+    [
+     -453.32,
+     55.93
+    ],
+    [
+     -469.7,
+     45.7
+    ],
+    [
+     -484.2,
+     39.04
+    ],
+    [
+     -506.82,
+     31.67
+    ],
+    [
+     -522.04,
+     29.07
+    ],
+    [
+     -581.7,
+     24.58
+    ],
+    [
+     -597.64,
+     28.69
+    ],
+    [
+     -610.76,
+     34.06
+    ],
+    [
+     -623.82,
+     40.78
+    ],
+    [
+     -634.91,
+     49.67
+    ],
+    [
+     -641.64,
+     59.41
+    ],
+    [
+     -644.76,
+     67.81
+    ],
+    [
+     -645.56,
+     76.97
+    ],
+    [
+     -644.03,
+     86.29
+    ],
+    [
+     -640.77,
+     97.78
+    ],
+    [
+     -626.05,
+     122.64
+    ],
+    [
+     -623.0,
+     131.08
+    ],
+    [
+     -620.98,
+     140.24
+    ],
+    [
+     -621.26,
+     164.46
+    ],
+    [
+     -619.67,
+     174.48
+    ],
+    [
+     -617.12,
+     180.28
+    ],
+    [
+     -613.82,
+     185.8
+    ],
+    [
+     -343.21,
+     479.24
+    ],
+    [
+     -320.44,
+     499.48
+    ],
+    [
+     -360.03,
+     529.91
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -246.11,
+     797.43
+    ],
+    [
+     -184.68,
+     793.03
+    ],
+    [
+     -168.08,
+     802.24
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unknown",
+   "subclass": null,
+   "points": [
+    [
+     -187.39,
+     793.22
+    ],
+    [
+     -188.42,
+     787.42
+    ],
+    [
+     -189.35,
+     786.0
+    ],
+    [
+     -199.1,
+     774.51
+    ],
+    [
+     -200.81,
+     773.57
+    ],
+    [
+     -202.31,
+     773.96
+    ],
+    [
+     -208.23,
+     777.9
+    ],
+    [
+     -213.09,
+     779.64
+    ],
+    [
+     -224.56,
+     780.6
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unknown",
+   "subclass": null,
+   "points": [
+    [
+     -237.41,
+     790.61
+    ],
+    [
+     -252.74,
+     783.52
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -234.52,
+     783.55
+    ],
+    [
+     -235.92,
+     788.58
+    ],
+    [
+     -239.9,
+     794.02
+    ],
+    [
+     -246.11,
+     797.43
+    ],
+    [
+     -275.31,
+     798.76
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -234.52,
+     783.55
+    ],
+    [
+     -231.05,
+     791.12
+    ],
+    [
+     -223.62,
+     795.82
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": "parking_aisle",
+   "points": [
+    [
+     -390.43,
+     658.5
+    ],
+    [
+     -371.64,
+     651.04
+    ],
+    [
+     -358.66,
+     649.63
+    ],
+    [
+     -355.3,
+     651.41
+    ],
+    [
+     -275.85,
+     750.31
+    ],
+    [
+     -252.32,
+     780.48
+    ],
+    [
+     -252.74,
+     783.52
+    ],
+    [
+     -254.96,
+     788.26
+    ],
+    [
+     -258.01,
+     790.26
+    ],
+    [
+     -263.29,
+     790.78
+    ],
+    [
+     -266.67,
+     789.72
+    ],
+    [
+     -368.27,
+     663.47
+    ],
+    [
+     -369.75,
+     659.16
+    ],
+    [
+     -369.05,
+     655.59
+    ],
+    [
+     -366.78,
+     652.72
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -326.05,
+     759.31
+    ],
+    [
+     -313.25,
+     747.91
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -352.19,
+     639.24
+    ],
+    [
+     -342.69,
+     642.69
+    ],
+    [
+     -235.93,
+     770.16
+    ],
+    [
+     -234.41,
+     776.38
+    ],
+    [
+     -234.52,
+     783.55
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -352.19,
+     639.24
+    ],
+    [
+     -344.63,
+     645.3
+    ],
+    [
+     -314.28,
+     683.46
+    ],
+    [
+     -279.51,
+     729.92
+    ],
+    [
+     -234.52,
+     783.55
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": "parking_aisle",
+   "points": [
+    [
+     -275.85,
+     750.31
+    ],
+    [
+     -247.9,
+     768.25
+    ],
+    [
+     -242.18,
+     773.99
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -279.85,
+     792.92
+    ],
+    [
+     -278.53,
+     793.27
+    ],
+    [
+     -276.37,
+     794.9
+    ],
+    [
+     -275.68,
+     796.08
+    ],
+    [
+     -275.31,
+     798.76
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -275.31,
+     798.76
+    ],
+    [
+     -275.85,
+     800.51
+    ],
+    [
+     -276.97,
+     801.96
+    ],
+    [
+     -278.52,
+     802.94
+    ],
+    [
+     -280.31,
+     803.32
+    ],
+    [
+     -282.13,
+     803.08
+    ],
+    [
+     -283.75,
+     802.21
+    ],
+    [
+     -284.97,
+     800.85
+    ],
+    [
+     -285.65,
+     799.15
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -285.65,
+     799.15
+    ],
+    [
+     -285.28,
+     795.95
+    ],
+    [
+     -284.38,
+     794.59
+    ],
+    [
+     -283.1,
+     793.57
+    ],
+    [
+     -279.85,
+     792.92
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -283.1,
+     793.57
+    ],
+    [
+     -287.55,
+     792.41
+    ],
+    [
+     -292.98,
+     792.65
+    ],
+    [
+     -302.39,
+     794.37
+    ],
+    [
+     -314.66,
+     795.28
+    ],
+    [
+     -335.41,
+     767.58
+    ],
+    [
+     -326.05,
+     759.31
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": "parking_aisle",
+   "points": [
+    [
+     -302.39,
+     794.37
+    ],
+    [
+     -303.47,
+     787.71
+    ],
+    [
+     -326.05,
+     759.31
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "path",
+   "subclass": null,
+   "points": [
+    [
+     -360.93,
+     760.25
+    ],
+    [
+     -353.04,
+     754.64
+    ],
+    [
+     -342.83,
+     752.66
+    ],
+    [
+     -334.65,
+     754.45
+    ],
+    [
+     -327.75,
+     752.97
+    ],
+    [
+     -316.23,
+     744.44
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -389.24,
+     661.38
+    ],
+    [
+     -366.96,
+     682.46
+    ],
+    [
+     -316.23,
+     744.44
+    ],
+    [
+     -287.27,
+     778.81
+    ],
+    [
+     -279.85,
+     792.92
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": null,
+   "points": [
+    [
+     -381.11,
+     562.53
+    ],
+    [
+     -365.22,
+     604.89
+    ],
+    [
+     -356.57,
+     630.14
+    ],
+    [
+     -352.19,
+     639.24
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -397.19,
+     654.61
+    ],
+    [
+     -386.47,
+     649.37
+    ],
+    [
+     -357.42,
+     639.69
+    ],
+    [
+     -352.19,
+     639.24
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "service",
+   "subclass": "parking_aisle",
+   "points": [
+    [
+     -366.78,
+     652.72
+    ],
+    [
+     -358.66,
+     649.63
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -406.15,
+     662.71
+    ],
+    [
+     -405.27,
+     659.34
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -405.27,
+     659.34
+    ],
+    [
+     -403.28,
+     656.74
+    ],
+    [
+     -400.44,
+     655.08
+    ],
+    [
+     -397.19,
+     654.61
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -389.24,
+     661.38
+    ],
+    [
+     -389.09,
+     663.78
+    ],
+    [
+     -389.61,
+     666.12
+    ],
+    [
+     -390.77,
+     668.22
+    ],
+    [
+     -392.48,
+     669.92
+    ],
+    [
+     -394.59,
+     671.09
+    ],
+    [
+     -396.94,
+     671.61
+    ],
+    [
+     -399.34,
+     671.45
+    ],
+    [
+     -401.61,
+     670.64
+    ],
+    [
+     -403.56,
+     669.23
+    ],
+    [
+     -405.04,
+     667.33
+    ],
+    [
+     -405.92,
+     665.1
+    ],
+    [
+     -406.15,
+     662.71
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  },
+  {
+   "class": "unclassified",
+   "subclass": null,
+   "points": [
+    [
+     -397.19,
+     654.61
+    ],
+    [
+     -395.19,
+     654.94
+    ],
+    [
+     -391.72,
+     656.95
+    ],
+    [
+     -390.43,
+     658.5
+    ],
+    [
+     -389.24,
+     661.38
+    ]
+   ],
+   "source": "Overture Maps 2026-12-16.0 / transportation/segment (OpenStreetMap-derived, ODbL)"
+  }
+ ],
+ "parking_positions": [],
+ "other": [
+  {
+   "e": -309.04,
+   "n": 721.48,
+   "lat": 43.3564939,
+   "lon": -1.7938121,
+   "elev": 1.4,
+   "kind": "transit/parking",
+   "name": null
+  },
+  {
+   "e": -316.23,
+   "n": 744.44,
+   "lat": 43.3567006,
+   "lon": -1.7939008,
+   "elev": 1.4,
+   "kind": "transportation/crossing",
+   "name": null
+  },
+  {
+   "e": -311.35,
+   "n": 777.03,
+   "lat": 43.3569939,
+   "lon": -1.7938407,
+   "elev": 1.5,
+   "kind": "transit/parking",
+   "name": "Parking Rent-A-Car"
+  },
+  {
+   "e": -203.57,
+   "n": 789.49,
+   "lat": 43.3571061,
+   "lon": -1.7925111,
+   "elev": 2.7,
+   "kind": "transit/parking",
+   "name": null
+  },
+  {
+   "e": -232.8,
+   "n": 796.48,
+   "lat": 43.357169,
+   "lon": -1.7928717,
+   "elev": 1.7,
+   "kind": "barrier/lift_gate",
+   "name": null
+  },
+  {
+   "e": -231.05,
+   "n": 791.12,
+   "lat": 43.3571208,
+   "lon": -1.7928501,
+   "elev": 1.9,
+   "kind": "barrier/lift_gate",
+   "name": null
+  },
+  {
+   "e": -168.08,
+   "n": 802.24,
+   "lat": 43.3572209,
+   "lon": -1.7920733,
+   "elev": 2.8,
+   "kind": "barrier/lift_gate",
+   "name": null
+  },
+  {
+   "e": -249.31,
+   "n": 760.96,
+   "lat": 43.3568493,
+   "lon": -1.7930754,
+   "elev": 2.7,
+   "kind": "transit/bus_station",
+   "name": "Aireportua"
+  },
+  {
+   "e": -276.98,
+   "n": 736.49,
+   "lat": 43.356629,
+   "lon": -1.7934167,
+   "elev": 3.1,
+   "kind": "transit/parking_space",
+   "name": null
+  },
+  {
+   "e": -279.87,
+   "n": 732.9,
+   "lat": 43.3565967,
+   "lon": -1.7934523,
+   "elev": 2.8,
+   "kind": "transit/parking_space",
+   "name": null
+  },
+  {
+   "e": -282.75,
+   "n": 729.31,
+   "lat": 43.3565644,
+   "lon": -1.7934878,
+   "elev": 2.6,
+   "kind": "transit/parking_space",
+   "name": null
+  },
+  {
+   "e": -285.63,
+   "n": 725.72,
+   "lat": 43.3565321,
+   "lon": -1.7935234,
+   "elev": 2.4,
+   "kind": "transit/parking_space",
+   "name": null
+  },
+  {
+   "e": 129.65,
+   "n": 896.22,
+   "lat": 43.3580668,
+   "lon": -1.7884006,
+   "elev": 1.8,
+   "kind": "water/breakwater",
+   "name": null
+  },
+  {
+   "e": -411.09,
+   "n": 666.1,
+   "lat": 43.3559954,
+   "lon": -1.7950709,
+   "elev": 2.0,
+   "kind": "transportation/give_way",
+   "name": null
+  },
+  {
+   "e": -322.82,
+   "n": 629.19,
+   "lat": 43.3556632,
+   "lon": -1.793982,
+   "elev": 1.2,
+   "kind": "transit/parking",
+   "name": null
+  },
+  {
+   "e": -356.57,
+   "n": 630.14,
+   "lat": 43.3556718,
+   "lon": -1.7943984,
+   "elev": 1.2,
+   "kind": "barrier/gate",
+   "name": null
+  },
+  {
+   "e": -379.81,
+   "n": 597.87,
+   "lat": 43.3553812,
+   "lon": -1.794685,
+   "elev": 2.1,
+   "kind": "power/generator",
+   "name": "Central eléctrica"
+  }
+ ],
+ "missing": [
+  "Only the terminal is identifiable (by name). No control tower / hangar / fire station classification: the other airport buildings are generic footprints (largest first); their roles are not in the data.",
+  "No aircraft stands / parking positions / gates mapped in Overture for LESO (parking_positions is empty unless listed).",
+  "No taxiway widths, holding points, runway markings, lighting (PAPI, edge, approach) or signage in the data.",
+  "No general-aviation apron polygon distinct from the commercial apron unless listed under aprons.",
+  "Declared distances (TORA/LDA), threshold elevations and magnetic variation must come from AIP España (aip.enaire.es, blocked in this session).",
+  "Elevations are sampled from Copernicus GLO-30 (30 m DSM), not surveyed threshold elevations."
+ ]
+}

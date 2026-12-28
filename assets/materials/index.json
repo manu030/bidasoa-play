@@ -1,0 +1,233 @@
+{
+ "runway_asphalt": {
+  "source": "https://polyhaven.com/a/asphalt_02",
+  "licence": "CC0 1.0",
+  "tile_m": 4.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "road_asphalt": {
+  "source": "https://polyhaven.com/a/asphalt_track",
+  "licence": "CC0 1.0",
+  "tile_m": 4.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "apron_concrete": {
+  "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+  "licence": "CC0 1.0",
+  "tile_m": 4.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "grass": {
+  "source": "https://polyhaven.com/a/leafy_grass",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "grass_rock": {
+  "source": "https://polyhaven.com/a/aerial_grass_rock",
+  "licence": "CC0 1.0",
+  "tile_m": 30.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "forest_floor": {
+  "source": "https://polyhaven.com/a/forrest_ground_01",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "farmland": {
+  "source": "https://polyhaven.com/a/brown_mud_dry",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "sand": {
+  "source": "https://polyhaven.com/a/sand_01",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "beach": {
+  "source": "https://polyhaven.com/a/aerial_beach_01",
+  "licence": "CC0 1.0",
+  "tile_m": 30.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "rock": {
+  "source": "https://polyhaven.com/a/rock_face_03",
+  "licence": "CC0 1.0",
+  "tile_m": 6.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "gravel": {
+  "source": "https://polyhaven.com/a/rocks_ground_02",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "roof_clay": {
+  "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "roof_metal": {
+  "source": "https://polyhaven.com/a/corrugated_iron",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "roof_grey": {
+  "source": "https://polyhaven.com/a/grey_roof_01",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "wall_plaster": {
+  "source": "https://polyhaven.com/a/white_plaster_02",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "wall_painted": {
+  "source": "https://polyhaven.com/a/painted_plaster_wall",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "wall_brick": {
+  "source": "https://polyhaven.com/a/red_brick_03",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "wall_stone": {
+  "source": "https://polyhaven.com/a/sandstone_blocks_05",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "wall_concrete": {
+  "source": "https://polyhaven.com/a/concrete_tile_facade",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "paving": {
+  "source": "https://polyhaven.com/a/cobblestone_floor_04",
+  "licence": "CC0 1.0",
+  "tile_m": 3.0,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ },
+ "bark": {
+  "source": "https://polyhaven.com/a/bark_brown_02",
+  "licence": "CC0 1.0",
+  "tile_m": 1.5,
+  "maps": [
+   "diff",
+   "nor",
+   "rough",
+   "ao"
+  ]
+ }
+}
