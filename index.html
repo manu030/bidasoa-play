@@ -186,7 +186,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
   const tick = () => { frames++; if (!D.ready) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   D.note = note;
-  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Programas gráficos: " + window.__bidasoaGpu.shaders + ", espera máxima " + (window.__bidasoaGpu.wait / 1000).toFixed(1) + " s", "Memoria devuelta: " + Math.round(window.__bidasoaGpu.freed || 0) + " MB", "Versión de la página: 12", "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
+  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Programas gráficos: " + window.__bidasoaGpu.shaders + ", espera máxima " + (window.__bidasoaGpu.wait / 1000).toFixed(1) + " s", "Memoria devuelta: " + Math.round(window.__bidasoaGpu.freed || 0) + " MB", "Versión de la página: 13", "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
   D.show = (title) => {
     if (D.ready) return;
     const box = document.getElementById("diag"); open = true;
@@ -491,7 +491,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
     progress(0.01);
     // Hosts with a per-file size limit serve the binary in parts listed in parts.json.
     let plan = null;
-    try { const pr = await fetch(new URL('./parts.json?v=12', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
+    try { const pr = await fetch(new URL('./parts.json?v=13', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
     let bytes; // or the program already compiled
     if (plan) {
       const frac = new Array(plan.parts).fill(0);
@@ -499,7 +499,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
       const one = async (i) => {
         for (let attempt = 0; ; attempt++) {
           try {
-            const r = await fetch(new URL('./bidasoa_bg.wasm?v=12&part=' + i, import.meta.url));
+            const r = await fetch(new URL('./bidasoa_bg.wasm?v=13&part=' + i, import.meta.url));
             if (!r.ok) throw new Error('HTTP ' + r.status);
             const b = await readAll(r, (got, total) => { frac[i] = total ? Math.min(1, got / total) : 0; report(); });
             frac[i] = 1; report();
@@ -514,14 +514,14 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
       if (plan.gzip) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
       bytes = new Uint8Array(await blob.arrayBuffer());
     } else {
-      const res = await fetch(new URL('./bidasoa_bg.wasm?v=12', import.meta.url));
+      const res = await fetch(new URL('./bidasoa_bg.wasm?v=13', import.meta.url));
       if (!res.ok) return fail('No se ha podido descargar el binario WebAssembly (' + res.status + ').');
 // Compiled while it arrives, straight from the answer: sooner, without two copies of the
       // program in memory, and the browser can keep the result for the next visit.
       const seen = (got, total) => { if (total) progress(DOWNLOAD * Math.min(1, got / total)); };
       const spare = res.clone();
       try { bytes = (await Promise.all([WebAssembly.compileStreaming(res), count(spare, seen)]))[0]; }
-      catch (e) { const again = await fetch(new URL('./bidasoa_bg.wasm?v=12', import.meta.url)); bytes = await readAll(again, seen); }
+      catch (e) { const again = await fetch(new URL('./bidasoa_bg.wasm?v=13', import.meta.url)); bytes = await readAll(again, seen); }
     }
     // What is loading, told from the files the engine asks for. Each line stays long enough to be read.
     const STAGES = [[/materials\/|materials/, 'Preparando el asfalto, la hierba y las fachadas'], [/cloud/, 'Formando las nubes'], [/water\.wesl/, 'Llenando la bahía de Txingudi'], [/lamps\.wesl/, 'Encendiendo las farolas'], [/airport_leso/, 'Pintando la pista de Hondarribia'], [/terrain\//, 'Levantando el relieve de la costa'], [/img\//, 'Extendiendo las fotos aéreas'], [/\/bld\/|bld\/|b3\//, 'Construyendo las casas'], [/rd\//, 'Trazando calles y aceras'], [/veg\/|foliage/, 'Plantando los árboles']];
@@ -535,7 +535,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
     progress(DOWNLOAD + 0.03);
     window.__bidasoaAlive();
     const D = window.__bidasoaDiag; D.engineAt = performance.now();
-    const mod = await import('./bidasoa.js?v=12');
+    const mod = await import('./bidasoa.js?v=13');
     window.__bidasoaReady = () => {
       clearInterval(stageTimer); clearInterval(fileTimer);
       D.done(); progress(1); msg.textContent = 'Listo';
