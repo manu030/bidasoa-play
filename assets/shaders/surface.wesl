@@ -583,9 +583,15 @@ fn fragment(in: VertexOutput, @builtin(front_facing) is_front: bool) -> Fragment
 
     if (strength > 0.0 && mode < 0.5) {
         // ---------------- terrain ----------------
-        let d0 = textureSample(detail_tex, detail_smp, wp.xz / 0.5);
-        let d1 = textureSample(detail_tex, detail_smp, wp.xz / 4.0 + vec2<f32>(0.31, 0.17));
-        let d2 = textureSample(detail_tex, detail_smp, wp.xz / 32.0 + vec2<f32>(0.37, 0.61));
+        // Each octave is read only where it still shows (its weight below is zero further away).
+        let dpdx_xz = dpdx(wp.xz);
+        let dpdy_xz = dpdy(wp.xz);
+        var d0 = vec4<f32>(0.5);
+        var d1 = vec4<f32>(0.5);
+        var d2 = vec4<f32>(0.5);
+        if (dist < 45.0) { d0 = textureSampleGrad(detail_tex, detail_smp, wp.xz / 0.5, dpdx_xz / 0.5, dpdy_xz / 0.5); }
+        if (dist < 450.0) { d1 = textureSampleGrad(detail_tex, detail_smp, wp.xz / 4.0 + vec2<f32>(0.31, 0.17), dpdx_xz / 4.0, dpdy_xz / 4.0); }
+        if (dist < 3500.0) { d2 = textureSampleGrad(detail_tex, detail_smp, wp.xz / 32.0 + vec2<f32>(0.37, 0.61), dpdx_xz / 32.0, dpdy_xz / 32.0); }
         let d3 = textureSample(detail_tex, detail_smp, wp.xz / 256.0 + vec2<f32>(0.71, 0.13));
         let f0 = 1.0 - smoothstep(6.0, 45.0, dist);
         let f1 = 1.0 - smoothstep(60.0, 450.0, dist);
@@ -603,8 +609,6 @@ fn fragment(in: VertexOutput, @builtin(front_facing) is_front: bool) -> Fragment
             let grey = mix(col, vec3<f32>(l0) * vec3<f32>(1.02, 1.0, 0.96), 0.85 * town);
             col = mix(col, grey * (l1 / max(l0, 0.01)), coarse);
         }
-        let dpdx_xz = dpdx(wp.xz);
-        let dpdy_xz = dpdy(wp.xz);
         // The photo averaged over about 16 m and 2.5 m (both on the chosen side of any texel size).
         let uv_m = max(length(dpdx_xz), length(dpdy_xz)) / max(max(length(dpdx(in.uv)), length(dpdy(in.uv))), 1e-7);
         let texels = f32(textureDimensions(pbr_bindings::base_color_texture).x);

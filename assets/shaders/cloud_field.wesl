@@ -37,6 +37,8 @@ struct CloudParams {
     valley_l: vec4<f32>,
     foehn: vec4<f32>,
     foehn_wall: vec4<f32>,
+    // x: pixels of the image per texel of cloud_screen.wesl, both ways
+    screen: vec4<f32>,
 }
 
 // Set once at the top of every entry point.
