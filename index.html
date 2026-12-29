@@ -186,7 +186,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
   const tick = () => { frames++; if (!D.ready) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   D.note = note;
-  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Programas gráficos: " + window.__bidasoaGpu.shaders + ", espera máxima " + (window.__bidasoaGpu.wait / 1000).toFixed(1) + " s", "Memoria devuelta: " + Math.round(window.__bidasoaGpu.freed || 0) + " MB", "Versión de la página: 10", "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
+  D.text = () => [...(errs.length ? errs.map((e) => "[" + e.kind + " " + e.at + "] " + e.text) : ["Sin errores registrados"]), "", "Etapa: " + D.stage + ", " + secs(), "Imágenes dibujadas por la página: " + frames, "Archivos: " + net.done + " de " + net.asked + ", fallos " + net.failed + (net.last ? " (" + net.last + ")" : ""), "Gráfica: " + (gpu.info || "sin datos") + ", dispositivos " + gpu.asked, gpu.limits, "Programas gráficos: " + window.__bidasoaGpu.shaders + ", espera máxima " + (window.__bidasoaGpu.wait / 1000).toFixed(1) + " s", "Memoria devuelta: " + Math.round(window.__bidasoaGpu.freed || 0) + " MB", "Versión de la página: 11", "Pantalla: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + (window.__bidasoaTouch || "ratón"), navigator.userAgent].join("\n");
   D.show = (title) => {
     if (D.ready) return;
     const box = document.getElementById("diag"); open = true;
@@ -339,9 +339,63 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
   const Wrapped = new Proxy(Ctx, { construct(target, args) { const c = new target(...args); made.push(c); return c; } });
   window.AudioContext = Wrapped;
   if (window.webkitAudioContext) window.webkitAudioContext = Wrapped;
-  const resume = () => made.forEach((c) => { if (c.state === "suspended") c.resume().catch(() => {}); });
-  ["pointerdown", "keydown", "touchstart", "gamepadconnected"].forEach((e) => window.addEventListener(e, resume, { capture: true }));
+  const resume = () => made.forEach((c) => { if (c.state !== "running" && c.state !== "closed" && !document.hidden) c.resume().catch(() => {}); });
+  ["pointerdown", "pointerup", "keydown", "touchstart", "touchend", "click", "gamepadconnected"].forEach((e) => window.addEventListener(e, resume, { capture: true, passive: true }));
   window.__bidasoaAudio = made;
+  // Sounds of the simulator. The game makes them (crates/app/src/audio) and says how loud and how
+  // fast each one goes; the browser plays them on its own thread, so slow images never cut them.
+  let sc = null, out = null, last = 0, quiet = false;
+  const clips = [], loops = [];
+  const open = () => {
+    if (sc) return true;
+    try { sc = new Wrapped({ latencyHint: "interactive" }); } catch (e) { return false; }
+    out = sc.createGain();
+    // small speakers and headphones alike: no rumble that only shakes, no rasp, no clipping
+    const low = sc.createBiquadFilter(); low.type = "highpass"; low.frequency.value = 38; low.Q.value = 0.5;
+    const top = sc.createBiquadFilter(); top.type = "highshelf"; top.frequency.value = 3200; top.gain.value = -5;
+    const lim = sc.createDynamicsCompressor();
+    lim.threshold.value = -12; lim.knee.value = 10; lim.ratio.value = 6; lim.attack.value = 0.008; lim.release.value = 0.25;
+    out.connect(low).connect(top).connect(lim).connect(sc.destination);
+    return true;
+  };
+  const stop = (l) => { if (l.src) { try { l.src.stop(); } catch (e) {} l.src.disconnect(); l.src = null; } };
+  window.__bidasoaSound = (what, a, data) => {
+    if (!open()) return;
+    const now = sc.currentTime;
+    if (what === "load") {
+      const b = sc.createBuffer(1, data.length, a[1]); b.copyToChannel(data, 0); clips[a[0]] = b;
+    } else if (what === "loop") {
+      const old = loops[a[0]];
+      if (old) { stop(old); old.g.disconnect(); }
+      const g = sc.createGain(); g.gain.value = 0; g.connect(out);
+      loops[a[0]] = { g, clip: a[1], src: null, v: 0, s: 1, idle: 0 };
+    } else if (what === "shot") {
+      if (sc.state !== "running" || !clips[a[0]]) return;
+      const s = sc.createBufferSource(), g = sc.createGain();
+      s.buffer = clips[a[0]]; s.playbackRate.value = a[2]; g.gain.value = a[1];
+      s.connect(g).connect(out); s.onended = () => g.disconnect(); s.start();
+    } else if (what === "mix") {
+      last = performance.now();
+      if (quiet) { quiet = false; out.gain.setTargetAtTime(1, now, 0.08); }
+      for (let i = 0; i < loops.length; i++) {
+        const l = loops[i]; if (!l) continue;
+        const v = a[2 * i], s = a[2 * i + 1];
+        if (v > 0 && !l.src && clips[l.clip]) {
+          const n = sc.createBufferSource(), b = clips[l.clip];
+          n.buffer = b; n.loop = true; n.playbackRate.value = s; n.connect(l.g); n.start(0, Math.random() * b.duration);
+          l.src = n; l.s = s;
+        }
+        if (Math.abs(v - l.v) > 0.002 || (v === 0) !== (l.v === 0)) { l.v = v; l.g.gain.setTargetAtTime(v, now, 0.05); }
+        if (l.src && Math.abs(s - l.s) > 0.001) { l.s = s; l.src.playbackRate.setTargetAtTime(s, now, 0.05); }
+        // a silent voice costs nothing after a moment
+        if (v > 0) l.idle = 0; else if (l.src && ++l.idle > 60) stop(l);
+      }
+    }
+  };
+  window.__bidasoaSoundState = () => ({ state: sc && sc.state, clips: clips.filter(Boolean).length, on: loops.map((l, i) => l && l.src ? [i, +l.v.toFixed(3), +l.s.toFixed(3)] : null).filter(Boolean) });
+  // no game, no engines: hidden page, or a game that has stopped
+  setInterval(() => { if (sc && !quiet && last && performance.now() - last > 1500) { quiet = true; out.gain.setTargetAtTime(0, sc.currentTime, 0.2); } }, 500);
+  document.addEventListener("visibilitychange", () => { if (sc) (document.hidden ? sc.suspend() : sc.resume()).catch(() => {}); });
   // Music: two pieces that play together, each as loud as the simulator says in __bidasoaMusic.
   // Asked for only once the simulator is running. The gain is needed because phones ignore the
   // volume of an audio element.
@@ -437,7 +491,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
     progress(0.01);
     // Hosts with a per-file size limit serve the binary in parts listed in parts.json.
     let plan = null;
-    try { const pr = await fetch(new URL('./parts.json?v=10', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
+    try { const pr = await fetch(new URL('./parts.json?v=11', import.meta.url)); if (pr.ok) plan = (await pr.json())['bidasoa_bg.wasm'] || null; } catch (e) { plan = null; }
     let bytes; // or the program already compiled
     if (plan) {
       const frac = new Array(plan.parts).fill(0);
@@ -445,7 +499,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
       const one = async (i) => {
         for (let attempt = 0; ; attempt++) {
           try {
-            const r = await fetch(new URL('./bidasoa_bg.wasm?v=10&part=' + i, import.meta.url));
+            const r = await fetch(new URL('./bidasoa_bg.wasm?v=11&part=' + i, import.meta.url));
             if (!r.ok) throw new Error('HTTP ' + r.status);
             const b = await readAll(r, (got, total) => { frac[i] = total ? Math.min(1, got / total) : 0; report(); });
             frac[i] = 1; report();
@@ -460,14 +514,14 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
       if (plan.gzip) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
       bytes = new Uint8Array(await blob.arrayBuffer());
     } else {
-      const res = await fetch(new URL('./bidasoa_bg.wasm?v=10', import.meta.url));
+      const res = await fetch(new URL('./bidasoa_bg.wasm?v=11', import.meta.url));
       if (!res.ok) return fail('No se ha podido descargar el binario WebAssembly (' + res.status + ').');
 // Compiled while it arrives, straight from the answer: sooner, without two copies of the
       // program in memory, and the browser can keep the result for the next visit.
       const seen = (got, total) => { if (total) progress(DOWNLOAD * Math.min(1, got / total)); };
       const spare = res.clone();
       try { bytes = (await Promise.all([WebAssembly.compileStreaming(res), count(spare, seen)]))[0]; }
-      catch (e) { const again = await fetch(new URL('./bidasoa_bg.wasm?v=10', import.meta.url)); bytes = await readAll(again, seen); }
+      catch (e) { const again = await fetch(new URL('./bidasoa_bg.wasm?v=11', import.meta.url)); bytes = await readAll(again, seen); }
     }
     // What is loading, told from the files the engine asks for. Each line stays long enough to be read.
     const STAGES = [[/materials\/|materials/, 'Preparando el asfalto, la hierba y las fachadas'], [/cloud/, 'Formando las nubes'], [/water\.wesl/, 'Llenando la bahía de Txingudi'], [/lamps\.wesl/, 'Encendiendo las farolas'], [/airport_leso/, 'Pintando la pista de Hondarribia'], [/terrain\//, 'Levantando el relieve de la costa'], [/img\//, 'Extendiendo las fotos aéreas'], [/\/bld\/|bld\/|b3\//, 'Construyendo las casas'], [/rd\//, 'Trazando calles y aceras'], [/veg\/|foliage/, 'Plantando los árboles']];
@@ -481,7 +535,7 @@ if (window.GPUDevice && (/[?&]safari\b/.test(location.search) || (/AppleWebKit/.
     progress(DOWNLOAD + 0.03);
     window.__bidasoaAlive();
     const D = window.__bidasoaDiag; D.engineAt = performance.now();
-    const mod = await import('./bidasoa.js?v=10');
+    const mod = await import('./bidasoa.js?v=11');
     window.__bidasoaReady = () => {
       clearInterval(stageTimer); clearInterval(fileTimer);
       D.done(); progress(1); msg.textContent = 'Listo';
