@@ -110,3 +110,6 @@ build session, so this list is by declaration, not by automated verification.
 No map tiles, imagery, photogrammetry, 3D models, textures, sounds or code from commercial
 map services or commercial flight simulators. The simulation is recreational and is not a
 substitute for approved aviation training or real-world navigation information.
+
+The pictures in `assets/menu/` are captures of this simulator (`tools/dev/fleet_shots.mjs` makes the ones of the
+aircraft). The ground in them comes from the imagery credited above.
